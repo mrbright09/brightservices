@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>BFT Driver App Demo · Tow and Freight</title>
+<meta name="description" content="Try the BFT Services driver app with sample tow and freight jobs. Tap through a job the way a driver would and watch dispatch update."/>
+<meta name="theme-color" content="#05080f"/>
+<style>
+:root{
+  --bg:#05080f;--panel:#0b111c;--card:#0f1724;--card2:#131d2d;--line:#1f2b3d;--line2:#2a3a52;
+  --t1:#eef3fa;--t2:#9fb0c6;--t3:#6b7d95;--accent:#2e8bff;--accent2:#3fb6ff;--green:#22c55e;
+  --amber:#f5a524;--red:#ef4444;--cyan:#38d3ff;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--t1);font-family:var(--font);-webkit-text-size-adjust:100%}
+a{color:var(--accent2)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+/* ── Site bar (outside the phone) ── */
+.site{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line);background:#070b14;position:sticky;top:0;z-index:20}
+.site .logo{font-weight:800;letter-spacing:.06em;font-size:15px;white-space:nowrap}
+.site .logo b{color:var(--accent2)}
+.site .sp{flex:1}
+.site a.lnk{color:var(--t2);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.site a.lnk:hover{color:var(--t1);background:var(--card)}
+.site a.cta{background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:10px;white-space:nowrap}
+.sample{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--amber);border:1px solid rgba(245,165,36,.4);border-radius:999px;padding:3px 9px;white-space:nowrap}
+
+/* ── Stage ── */
+.stage{max-width:1180px;margin:0 auto;padding:28px 20px 40px;display:grid;grid-template-columns:minmax(260px,1fr) 400px minmax(260px,1fr);gap:28px;align-items:start}
+.intro h1{font-size:28px;line-height:1.2;margin-bottom:10px}
+.intro p{color:var(--t2);line-height:1.55;font-size:15px;margin-bottom:12px}
+.mode{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:6px 0 16px}
+.mode button{padding:9px 16px;border-radius:9px;font-weight:600;font-size:14px;color:var(--t2)}
+.mode button.on{background:var(--accent);color:#fff}
+.how{list-style:none;counter-reset:s;margin-top:4px}
+.how li{counter-increment:s;position:relative;padding:0 0 12px 34px;color:var(--t2);font-size:14px;line-height:1.5}
+.how li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);color:var(--accent2);font-size:12px;font-weight:700;display:grid;place-items:center}
+.honest{margin-top:8px;font-size:13px;color:var(--t3);line-height:1.5}
+
+/* ── Phone frame ── */
+.phone{width:390px;height:800px;max-height:calc(100dvh - 110px);min-height:620px;border-radius:46px;padding:12px;background:linear-gradient(160deg,#1b2433,#0a0f18);box-shadow:0 0 0 1px #2b3648,0 30px 80px rgba(0,0,0,.6),inset 0 0 0 2px #0a0e16;position:relative;margin:0 auto}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#000;border-radius:20px;z-index:5}
+.status{height:44px;flex:0 0 44px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 6px;font-size:13px;font-weight:600;color:var(--t1)}
+.status .ic{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--t2)}
+.app{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:6px 14px calc(18px + env(safe-area-inset-bottom))}
+.app::-webkit-scrollbar{width:0}
+
+/* ── App UI (mirrors the live driver app) ── */
+.ah{display:flex;align-items:flex-start;gap:8px;padding:6px 2px 12px}
+.ah .t{flex:1;min-width:0}
+.ah .brand{font-weight:800;letter-spacing:.08em;font-size:15px}
+.ah .brand b{color:var(--cyan);text-shadow:0 0 12px rgba(56,211,255,.5)}
+.ah .who{color:var(--t2);font-size:12.5px;margin-top:3px;line-height:1.35}
+.live{display:flex;align-items:center;gap:5px;color:var(--green);font-size:12.5px;margin-top:4px;white-space:nowrap}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.sbtn{border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:6px 10px;font-size:12.5px;white-space:nowrap}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.row{display:flex;align-items:center;gap:8px}
+.jid{font-size:21px;font-weight:800}
+.pill{margin-left:auto;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid;white-space:nowrap}
+.p-blue{color:#5cc6ff;border-color:rgba(92,198,255,.45);background:rgba(46,139,255,.12)}
+.p-green{color:#4ade80;border-color:rgba(74,222,128,.45);background:rgba(34,197,94,.12)}
+.p-amber{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(245,165,36,.12)}
+.p-red{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(239,68,68,.12)}
+.jt{font-size:16px;font-weight:700;margin:10px 0 3px;line-height:1.3}
+.js{color:var(--t2);font-size:13px}
+.js b{color:var(--t1)}
+.jn{font-size:13.5px;margin:8px 0 10px;line-height:1.45}
+.addr{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 10px 10px 12px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.addr.next{border-color:var(--accent)}
+.addr .l{font-size:10.5px;letter-spacing:.12em;color:var(--t3);margin-bottom:3px;text-transform:uppercase}
+.addr .v{font-size:13.5px;line-height:1.35}
+.addr .g{flex:1;min-width:0}
+.nav{border:1px solid var(--line2);background:var(--card2);border-radius:9px;padding:7px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.big{width:100%;margin:6px 0 10px;padding:15px;border-radius:14px;background:linear-gradient(180deg,#3a8dff,#2167e8);color:#fff;font-size:16.5px;font-weight:600;box-shadow:0 6px 22px rgba(46,139,255,.35)}
+.big:disabled{background:var(--card2);color:var(--t2);box-shadow:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 8px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;text-align:center}
+.tile:active,.nav:active,.big:active{transform:scale(.98)}
+.note{display:flex;gap:8px;margin-top:10px}
+.note input{flex:1;min-width:0;background:#060a12;border:1px solid var(--line);border-radius:10px;color:var(--t1);padding:10px;font:inherit;font-size:14px}
+.note button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px;color:var(--t2);font-size:14px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img,.thumbs .ph{width:78px;height:78px;border-radius:10px;object-fit:cover;border:1px solid var(--line2)}
+.thumbs .ph{display:grid;place-items:center;background:linear-gradient(135deg,#132238,#0b1320);font-size:24px}
+.tl{border-left:2px solid var(--line2);margin:12px 0 0 4px;padding-left:12px}
+.tl div{font-size:13px;color:var(--t1);padding:3px 0;line-height:1.4}
+.tl span{color:var(--t3);margin-right:6px}
+.tl .new{animation:flash 1.2s ease}
+@keyframes flash{from{background:rgba(46,139,255,.25)}to{background:transparent}}
+
+.list h2{font-size:13px;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;margin:4px 2px 8px}
+.job{width:100%;text-align:left;margin-bottom:10px;display:block}
+.job .card{transition:border-color .15s}
+.job:hover .card{border-color:var(--line2)}
+.job .meta{color:var(--t2);font-size:12.5px;margin-top:6px;line-height:1.4}
+.empty{color:var(--t2);font-size:14px;text-align:center;padding:30px 10px;line-height:1.5}
+.back{color:var(--accent2);font-size:14px;padding:4px 2px 10px;display:inline-block}
+
+/* sign-in */
+.signin{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding:10px 6px 30px}
+.signin .mk{font-weight:800;letter-spacing:.1em;font-size:26px;margin-bottom:6px}
+.signin .mk b{color:var(--cyan)}
+.signin p{color:var(--t2);font-size:14px;line-height:1.5;margin-bottom:22px}
+.signin label{font-size:12px;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+.signin .fake{background:#060a12;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;color:var(--t2);margin-bottom:14px}
+.ms{width:100%;padding:14px;border-radius:12px;background:#fff;color:#1b1b1b;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.ms i{display:grid;grid-template-columns:8px 8px;gap:2px}
+.ms i s{width:8px;height:8px;display:block}
+.signin small{color:var(--t3);font-size:12px;margin-top:14px;line-height:1.5;text-align:center}
+
+/* sheets and toasts inside the phone */
+.toast{position:absolute;left:14px;right:14px;bottom:24px;background:#0f1a2b;border:1px solid var(--line2);border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .25s ease;z-index:8}
+.toast.on{transform:none}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:9}
+.sheet.on{display:flex}
+.sheet .in{width:100%;background:var(--panel);border-top:1px solid var(--line2);border-radius:20px 20px 0 0;padding:18px 16px 26px}
+.sheet h3{font-size:16px;margin-bottom:6px}
+.sheet p{color:var(--t2);font-size:13.5px;line-height:1.45;margin-bottom:12px}
+.sheet .rec{width:84px;height:84px;border-radius:50%;margin:8px auto 14px;background:radial-gradient(circle,#ef4444 40%,rgba(239,68,68,.25) 41%);display:grid;place-items:center;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}100%{box-shadow:0 0 0 22px rgba(239,68,68,0)}}
+.sheet .timer{text-align:center;font-variant-numeric:tabular-nums;font-size:20px;margin-bottom:12px}
+.sheet .opt{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px}
+.sheet .opt small{display:block;color:var(--t3);font-size:12px;margin-top:2px}
+.sheet .row2{display:flex;gap:8px;margin-top:4px}
+.sheet .row2 button{flex:1;padding:12px;border-radius:12px;font-weight:600}
+.btn-p{background:var(--accent);color:#fff}
+.btn-g{border:1px solid var(--line2);background:var(--card)}
+.sheet input{width:100%;background:#060a12;border:1px solid var(--line);border-radius:10px;color:var(--t1);padding:11px;font:inherit;font-size:15px;margin-bottom:10px}
+
+/* ── Dispatch side panel ── */
+.dispatch{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:76px}
+.dispatch h2{font-size:15px;margin-bottom:4px}
+.dispatch .sub{color:var(--t3);font-size:12.5px;margin-bottom:12px;line-height:1.45}
+.dj{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px;margin-bottom:12px}
+.dj .row{font-size:13px}
+.dj .row b{font-size:14px}
+.dj .eta{color:var(--t2);font-size:12.5px;margin-top:6px}
+.steps{display:flex;gap:3px;margin-top:9px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--line2)}
+.steps i.done{background:var(--accent)}
+.feed{max-height:330px;overflow:auto}
+.feed div{font-size:13px;line-height:1.45;padding:7px 0;border-bottom:1px solid var(--line);color:var(--t2)}
+.feed div b{color:var(--t1);font-weight:600}
+.feed div span{color:var(--t3);font-size:11.5px;display:block}
+.feed .new{animation:flash 1.4s ease}
+.after{margin-top:12px;font-size:13px;color:var(--t2);line-height:1.5}
+.after a{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:10px}
+
+@media (max-width:1100px){
+  .stage{grid-template-columns:400px 1fr;max-width:860px}
+  .intro{grid-column:1/-1}
+  .how{display:none}
+}
+/* On a phone the demo fills the screen; dispatch feed moves below */
+@media (max-width:720px){
+  .site{padding:10px 12px;gap:6px}
+  .site .lnk.hm{display:none}
+  .stage{display:block;padding:0}
+  .intro{padding:14px 16px 6px}
+  .intro h1{font-size:21px}
+  .intro p{font-size:14px;margin-bottom:6px}
+  .mode{margin:6px 0 10px}
+  .phone{width:100%;height:auto;min-height:0;max-height:none;border-radius:0;padding:0;background:none;box-shadow:none}
+  .screen{border-radius:0;height:auto;min-height:calc(100dvh - 56px);border-top:1px solid var(--line)}
+  .notch,.status{display:none}
+  .app{overflow:visible;padding-top:12px}
+  .toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom))}
+  .sheet{position:fixed}
+  .dispatch{position:static;margin:16px;border-radius:14px}
+}
+@media (max-width:400px){.site .logo span{display:none}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="logo">BFT <b>SERVICES</b> <span class="sample">SAMPLE DATA</span></div>
+  <div class="sp"></div>
+  <a class="lnk hm" href="index.html">Dispatcher demo</a>
+  <a class="lnk" href="https://demo.brightfuturetechllc.com/">Log in</a>
+  <a class="cta" href="../web/assets/start-trial.html">Free trial</a>
+</header>
+
+<main class="stage">
+  <section class="intro">
+    <h1>The driver app</h1>
+    <p>This is what your drivers use on their phone. Pick a job, tap through it the way a driver would, and watch dispatch update on the right.</p>
+    <div class="mode" role="tablist" aria-label="Driver type">
+      <button id="m-tow" class="on" onclick="setMode('tow')" role="tab">Tow driver</button>
+      <button id="m-freight" onclick="setMode('freight')" role="tab">Freight driver</button>
+    </div>
+    <ol class="how">
+      <li>Sign in. Drivers use the same work account their company gives them.</li>
+      <li>Open a job. Pickup, drop-off and customer details are already there.</li>
+      <li>Tap the big blue button at each step. Dispatch sees it right away.</li>
+      <li>Add a photo, a voice note or a message to dispatch from the job.</li>
+    </ol>
+    <p class="honest">This demo runs in your browser with sample jobs. Nothing you tap is sent anywhere. Photos you add stay on your device.</p>
+  </section>
+
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="notch"></div>
+      <div class="status"><span id="clock">9:41</span><span class="ic">LTE ▮▮▮ 🔋</span></div>
+      <div class="app" id="app"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sheet-in"></div></div>
+    </div>
+  </div>
+
+  <aside class="dispatch" aria-label="What dispatch sees">
+    <h2>What dispatch sees</h2>
+    <div class="sub">The dispatcher's board updates the moment the driver taps. No phone calls to ask where they are.</div>
+    <div id="d-job"></div>
+    <div class="feed" id="feed"></div>
+    <div class="after">Want to try it with your own drivers?<br><a href="../web/assets/start-trial.html">Start a free trial</a></div>
+  </aside>
+</main>
+
+<input type="file" id="cam" accept="image/*" capture="environment" hidden/>
+
+<script>
+/* Sample data only. Mirrors the screens of the live BFT driver app. */
+const FLOWS={
+  tow:['Assigned','En route','On scene','Hooked','In tow','Dropped off','Completed'],
+  freight:['Assigned','At pickup','Loaded','In transit','At delivery','Delivered']
+};
+const PILL={Assigned:'p-blue','En route':'p-blue','On scene':'p-amber',Hooked:'p-blue','In tow':'p-blue','Dropped off':'p-green',Completed:'p-green',
+  'At pickup':'p-amber',Loaded:'p-blue','In transit':'p-blue','At weigh station':'p-red','At delivery':'p-amber',Delivered:'p-green'};
+const DRIVER={tow:{name:'Marcus Hill',unit:'Flatbed 3'},freight:{name:'Tanya Harris',unit:'Truck 300'}};
+
+function freshJobs(){return {
+  tow:[
+    {id:'T-1046',title:'Breakdown · 2017 Red Chevrolet Malibu',plate:'TDF3359',cust:'Derrick Owens',note:'Overheating, coolant leak. Parked in loading zone.',
+     a:{l:'Pickup',v:'Lawrenceville Square, 129 E Pike St, Lawrenceville, GA'},b:{l:'Drop-off',v:'Gwinnett Tech Auto, 5150 Sugarloaf Pkwy, Lawrenceville, GA'},
+     step:0,eta:'12 min',photos:[],log:[]},
+    {id:'T-1047',title:'Lock-out · 2021 Silver Toyota Camry',plate:'RKM4410',cust:'Angela Price',note:'Keys locked inside. Customer waiting at the car.',
+     a:{l:'Service at',v:'Sugarloaf Mills, 5900 Sugarloaf Pkwy, Lawrenceville, GA'},b:null,
+     step:0,eta:'25 min',photos:[],log:[],flow:['Assigned','En route','On scene','Completed']}
+  ],
+  freight:[
+    {id:'L-2203',title:'Carpet rolls (40 rolls)',sub:'44,800 lb · 132 mi · BOL-220377',
+     a:{l:'Pickup · Dalton Carpet Mills',v:'1100 Abutment Rd, Dalton, GA'},b:{l:'Delivery · Music City Flooring Depot',v:'Nashville, TN'},
+     step:0,eta:'On schedule',photos:[],log:[]},
+    {id:'L-2204',title:'Palletized tile (18 pallets)',sub:'38,200 lb · 210 mi · BOL-220391',
+     a:{l:'Pickup · Peach State Tile',v:'Calhoun, GA'},b:{l:'Delivery · Gulf Coast Floors',v:'Montgomery, AL'},
+     step:0,eta:'Tomorrow 7:00 AM',photos:[],log:[]}
+  ]};}
+
+let mode='tow', jobs=freshJobs(), signedIn={tow:false,freight:false}, openId=null, feedItems=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+const flowOf=j=>j.flow||FLOWS[mode];
+const statusOf=j=>j.override||flowOf(j)[j.step];
+const cur=()=>jobs[mode].find(j=>j.id===openId);
+
+function setMode(m){
+  mode=m; openId=null;
+  $('m-tow').classList.toggle('on',m==='tow'); $('m-freight').classList.toggle('on',m==='freight');
+  feedItems=[]; closeSheet(); render(); renderDispatch();
+}
+
+/* ── Phone screens ── */
+function header(){
+  const d=DRIVER[mode];
+  return `<div class="ah"><div class="t"><div class="brand">BFT <b>${mode==='tow'?'TOW':'FREIGHT'}</b></div>
+    <div class="who">${esc(d.name)} · ${esc(d.unit)}</div></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><button class="sbtn" onclick="signOut()">Sign out</button><span class="live">Live</span></div></div>`;
+}
+function render(){
+  const a=$('app');
+  if(!signedIn[mode]){a.innerHTML=signinView();return;}
+  a.innerHTML=header()+(openId?jobView(cur()):listView());
+}
+function signinView(){
+  const d=DRIVER[mode];
+  return `<div class="signin"><div class="mk">BFT <b>${mode==='tow'?'TOW':'FREIGHT'}</b></div>
+    <p>Drivers sign in with the work account their company sets up. No new password to remember.</p>
+    <label>Driver</label><div class="fake">${esc(d.name)} · ${esc(d.unit)}</div>
+    <button class="ms" onclick="signIn()"><i><s style="background:#f25022"></s><s style="background:#7fba00"></s><s style="background:#00a4ef"></s><s style="background:#ffb900"></s></i>Sign in with Microsoft</button>
+    <small>Demo only. Tapping this signs in a sample driver. No account is used.</small></div>`;
+}
+function listView(){
+  const L=jobs[mode];
+  const open=L.filter(j=>!isDone(j)), done=L.filter(isDone);
+  let h=`<div class="list"><h2>${mode==='tow'?'My calls':'My loads'} · ${open.length} open</h2>`;
+  if(!open.length) h+=`<div class="empty">All caught up. New ${mode==='tow'?'calls':'loads'} from dispatch show up here.<br><br><button class="sbtn" onclick="resetJobs()">Reset sample jobs</button></div>`;
+  h+=open.map(jobCard).join('');
+  if(done.length) h+=`<h2 style="margin-top:14px">Done today</h2>`+done.map(jobCard).join('');
+  return h+'</div>';
+}
+function jobCard(j){
+  const s=statusOf(j);
+  const meta=mode==='tow'?`${esc(j.a.v)}<br>ETA ${esc(j.eta)}`:`${esc(j.a.v)} → ${esc(j.b.v)}<br>${esc(j.sub)}`;
+  return `<button class="job" onclick="openJob('${j.id}')"><div class="card"><div class="row"><span class="jid" style="font-size:17px">${j.id}</span><span class="pill ${PILL[s]||'p-blue'}">${esc(s)}</span></div>
+    <div class="jt" style="font-size:14.5px;margin-top:6px">${esc(j.title)}</div><div class="meta">${meta}</div></div></button>`;
+}
+function isDone(j){const f=flowOf(j);return j.step>=f.length-1&&!j.override;}
+function jobView(j){
+  const f=flowOf(j), s=statusOf(j), last=j.step>=f.length-1;
+  const nextLabel=j.override?`Done at the scale`:last?'Job complete':`Mark “${f[j.step+1]}”`;
+  const nextLeg=(mode==='tow'?j.step>=3:j.step>=2)&&j.b;
+  let h=`<button class="back" onclick="closeJob()">‹ All ${mode==='tow'?'calls':'loads'}</button><div class="card">
+    <div class="row"><span class="jid">${j.id}</span><span class="pill ${PILL[s]||'p-blue'}">${esc(s)}</span></div>
+    <div class="jt">${esc(j.title)}</div>`;
+  h+= mode==='tow'?`<div class="js">Plate <b>${esc(j.plate)}</b> · ${esc(j.cust)}</div><div class="jn">${esc(j.note)}</div>`
+                  :`<div class="js" style="margin-bottom:10px">${esc(j.sub)}</div>`;
+  h+=addr(j.a,!nextLeg)+(j.b?addr(j.b,nextLeg):'');
+  h+=`<button class="big" onclick="advance()" ${last&&!j.override?'disabled':''}>${nextLabel}</button>
+    <div class="grid">
+      <button class="tile" onclick="takePhoto()">📷 Photo</button>
+      <button class="tile" onclick="voiceNote()">🎤 Voice</button>
+      ${mode==='tow'?`<button class="tile" onclick="callCustomer()">📞 Customer</button>`:`<button class="tile" onclick="weighStation()">⚖️ Weigh station</button>`}
+      <button class="tile" onclick="shareLoc()">📍 Share location</button>
+    </div>
+    <form class="note" onsubmit="sendNote(event)"><input id="note-in" placeholder="Note to dispatch..." maxlength="200" autocomplete="off"/><button type="submit">Send</button></form>`;
+  if(j.photos.length) h+=`<div class="thumbs">${j.photos.map(p=>p.src?`<img src="${p.src}" alt="Job photo"/>`:`<div class="ph">📷</div>`).join('')}</div>`;
+  if(j.log.length) h+=`<div class="tl">${j.log.slice().reverse().map((e,i)=>`<div class="${i===0&&e.fresh?'new':''}"><span>${e.t}</span>${esc(e.m)}</div>`).join('')}</div>`;
+  return h+'</div>';
+}
+function addr(x,isNext){return `<div class="addr${isNext?' next':''}"><div class="g"><div class="l">${esc(x.l)}</div><div class="v">${esc(x.v)}</div></div><button class="nav" onclick="navigate('${esc(x.v).replace(/'/g,'&#39;')}')">Navigate</button></div>`;}
+
+/* ── Actions ── */
+function signIn(){signedIn[mode]=true;render();toast('Signed in. Dispatch sees you as available.');pushFeed(`${DRIVER[mode].name} signed in and is available`);renderDispatch();}
+function signOut(){signedIn[mode]=false;openId=null;render();pushFeed(`${DRIVER[mode].name} signed out`);renderDispatch();}
+function openJob(id){openId=id;const j=cur();if(!j.log.length)log(j,`Assigned to ${DRIVER[mode].name} (${DRIVER[mode].unit})`,false);render();$('app').scrollTop=0;window.scrollTo&&innerWidth<=720&&window.scrollTo(0,0);renderDispatch();}
+function closeJob(){openId=null;render();renderDispatch();}
+function resetJobs(){jobs=freshJobs();openId=null;feedItems=[];render();renderDispatch();}
+function log(j,m,fresh=true){j.log.forEach(e=>e.fresh=false);j.log.push({t:now(),m,fresh});}
+function advance(){
+  const j=cur(); if(!j) return;
+  if(j.override){log(j,`Left the weigh station`);pushFeed(`<b>${j.id}</b> left the weigh station`);j.override=null;render();renderDispatch();return;}
+  const f=flowOf(j); if(j.step>=f.length-1) return;
+  j.step++; const s=f[j.step];
+  log(j,s);
+  if(mode==='tow'&&s==='En route'){j.eta='12 min';}
+  if(mode==='tow'&&s==='On scene'){j.eta='On scene';}
+  pushFeed(`<b>${j.id}</b> is now <b>${esc(s)}</b>`);
+  toast(j.step>=f.length-1?`${j.id} complete. Dispatch has the photos and the timeline.`:`Dispatch sees ${j.id} as “${s}”.`);
+  render(); renderDispatch();
+}
+function navigate(where){toast(`In the real app this opens ${where.split(',')[0]} in your maps app.`);}
+function takePhoto(){$('cam').value='';$('cam').click();}
+$('cam').addEventListener('change',e=>{
+  const j=cur(), f=e.target.files&&e.target.files[0]; if(!j||!f) return;
+  const r=new FileReader();
+  r.onload=()=>{j.photos.push({src:r.result});log(j,'Photo added');pushFeed(`<b>${j.id}</b> photo added by driver`);toast('Photo attached to the job. It stays on your device in this demo.');render();renderDispatch();};
+  r.readAsDataURL(f);
+});
+let recT=null,recS=0;
+function voiceNote(){
+  recS=0;
+  sheet(`<h3>Voice note</h3><p>Talk instead of typing. Dispatch gets the recording and a written version.</p><div class="rec">🎤</div><div class="timer" id="rt">0:00</div><div class="row2"><button class="btn-g" onclick="closeSheet()">Cancel</button><button class="btn-p" onclick="stopVoice()">Stop and send</button></div>`);
+  clearInterval(recT); recT=setInterval(()=>{recS++;const t=$('rt');if(t)t.textContent='0:'+String(recS).padStart(2,'0');},1000);
+}
+function stopVoice(){
+  clearInterval(recT); const j=cur(); const secs=Math.max(recS,3);
+  const said=mode==='tow'?'Customer is with the car. Hooking up now, about 10 minutes.':'Running about 20 minutes behind because of traffic on I-75.';
+  log(j,`Voice note (0:${String(secs).padStart(2,'0')}): “${said}”`);
+  pushFeed(`<b>${j.id}</b> voice note: “${esc(said)}”`);
+  closeSheet(); toast('Voice note sent. This demo uses a sample recording.'); render(); renderDispatch();
+}
+function callCustomer(){
+  const j=cur();
+  sheet(`<h3>Call ${esc(j.cust)}</h3><p>The app dials the customer from the job, so drivers never have to copy a number. This demo doesn't place a call.</p><button class="opt" onclick="custMsg('call')">📞 Call customer<small>Sample number (555) 010-4471</small></button><button class="opt" onclick="custMsg('text')">💬 Text “I'm on my way”<small>Sends the live ETA link</small></button><div class="row2"><button class="btn-g" onclick="closeSheet()">Close</button></div>`);
+}
+function custMsg(k){const j=cur();closeSheet();log(j,k==='call'?'Called customer':'Texted customer the ETA');pushFeed(`<b>${j.id}</b> driver ${k==='call'?'called':'texted'} the customer`);toast(k==='call'?'In the real app this starts the call.':'In the real app the customer gets a text with your ETA.');render();renderDispatch();}
+function weighStation(){
+  sheet(`<h3>Weigh station</h3><p>Log the scale reading. If it's over the limit, dispatch is flagged right away.</p><input id="ws-loc" value="I-75 Ringgold Scale" maxlength="60" aria-label="Scale"/><input id="ws-wt" type="number" inputmode="numeric" value="82000" aria-label="Gross weight in pounds"/><div class="row2"><button class="btn-g" onclick="closeSheet()">Cancel</button><button class="btn-p" onclick="saveScale()">Log reading</button></div>`);
+}
+function saveScale(){
+  const j=cur(), loc=($('ws-loc').value||'Weigh station').trim(), wt=parseInt($('ws-wt').value,10)||0;
+  const over=wt>80000;
+  log(j,`${loc}: ${wt.toLocaleString()} lb ${over?'FAILED, over the 80,000 lb gross limit':'passed'}`);
+  if(over) j.override='At weigh station';
+  pushFeed(over?`<b>${j.id}</b> <b style="color:#f87171">failed the scale</b> at ${esc(loc)} (${wt.toLocaleString()} lb)`:`<b>${j.id}</b> passed the scale at ${esc(loc)}`);
+  closeSheet(); toast(over?'Over the limit. Dispatch has been flagged.':'Scale passed. Logged on the load.'); render(); renderDispatch();
+}
+function shareLoc(){const j=cur();log(j,'Shared location');pushFeed(`<b>${j.id}</b> shared live location`);toast('Location shared. Dispatch sees you on the map and the ETA updates.');render();renderDispatch();}
+function sendNote(e){
+  e.preventDefault(); const v=$('note-in').value.trim(); if(!v) return; const j=cur();
+  log(j,`Note: ${v}`); pushFeed(`<b>${j.id}</b> note: “${esc(v)}”`); toast('Note sent to dispatch.'); render(); renderDispatch();
+}
+
+/* ── Sheet, toast ── */
+function sheet(html){$('sheet-in').innerHTML=html;$('sheet').classList.add('on');}
+function closeSheet(){clearInterval(recT);$('sheet').classList.remove('on');}
+let tT=null;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2800);}
+
+/* ── Dispatch panel ── */
+function pushFeed(html){feedItems.unshift({t:now(),html});feedItems=feedItems.slice(0,30);}
+function renderDispatch(){
+  const j=openId?cur():jobs[mode].find(x=>!isDone(x))||jobs[mode][0];
+  const f=flowOf(j), s=statusOf(j);
+  $('d-job').innerHTML=`<div class="dj"><div class="row"><b>${j.id}</b><span style="color:var(--t2)">· ${esc(DRIVER[mode].name)}</span><span class="pill ${PILL[s]||'p-blue'}">${esc(s)}</span></div>
+    <div class="eta">${mode==='tow'?`ETA ${esc(j.eta)}`:esc(j.eta)} · ${esc(j.title)}</div>
+    <div class="steps">${f.map((_,i)=>`<i class="${i<=j.step?'done':''}"></i>`).join('')}</div></div>`;
+  $('feed').innerHTML=feedItems.length?feedItems.map((x,i)=>`<div class="${i===0?'new':''}"><span>${x.t}</span>${x.html}</div>`).join('')
+    :`<div>Updates from the driver's phone show up here.</div>`;
+}
+
+(function init(){
+  const p=new URLSearchParams(location.search).get('mode');
+  if(p==='freight') setMode('freight'); else {render();renderDispatch();}
+  const c=$('clock'); const tick=()=>c.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); tick(); setInterval(tick,30000);
+})();
+</script>
+</body>
+</html>
