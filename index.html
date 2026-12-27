@@ -47,16 +47,19 @@
     .stats{background:#040810;color:#fff;border-top:1px solid rgba(0,102,255,.22);border-bottom:1px solid rgba(0,102,255,.22)}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px}.stat{padding:2rem;text-align:center}.stat strong{display:block;color:var(--blue2);font-size:2rem;line-height:1;font-weight:900}.stat span{display:block;color:rgba(255,255,255,.48);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;margin-top:.55rem;font-weight:800}
     .grid{display:grid;gap:1.4rem}.grid.cols-2{grid-template-columns:repeat(2,1fr)}.grid.cols-3{grid-template-columns:repeat(3,1fr)}.grid.cols-4{grid-template-columns:repeat(4,1fr)}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;box-shadow:0 10px 35px rgba(15,23,42,.05)}.card.dark-card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.11);color:#fff}.card i{color:var(--blue);font-size:1.6rem;margin-bottom:1rem}.card p{color:var(--muted);margin:.4rem 0 0}.dark .card p{color:rgba(255,255,255,.68)}.pill-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.pill-list span{font-size:.75rem;font-weight:800;color:var(--blue);background:rgba(0,102,255,.08);border:1px solid rgba(0,102,255,.16);border-radius:999px;padding:.28rem .65rem}
     .outcomes li{margin:.7rem 0;color:#374151}.dark .outcomes li{color:rgba(255,255,255,.76)}.testimonial{display:flex;flex-direction:column}.quote{font-style:italic;color:#374151}.person{margin-top:auto;padding-top:1rem;font-weight:900}.role{font-size:.85rem;color:var(--muted);font-weight:600}.cta{background:linear-gradient(135deg,var(--blue),#0044cc);color:#fff;text-align:center;border-radius:26px;padding:3rem;margin-top:2rem}.contact-card{text-align:center}.footer{background:#030712;color:rgba(255,255,255,.58);padding:2.4rem 0;text-align:center;font-size:.85rem}.footer a{color:#fff;text-decoration:none}
-    @media(max-width:860px){.nav-links{display:none}.stats-grid,.grid.cols-2,.grid.cols-3,.grid.cols-4{grid-template-columns:1fr}.hero{text-align:left}.lead{margin-left:0}.hero-actions{justify-content:flex-start}.hero-badges{justify-content:flex-start}}
+    .nav-actions{display:flex;align-items:center;gap:.6rem}.nav-login{color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:.55rem 1rem;border:1px solid rgba(255,255,255,.28);border-radius:999px}.nav-login:hover{border-color:var(--blue2)}.nav-trial{padding:.55rem 1rem;font-size:.92rem}
+    @media(max-width:860px){.nav-links{display:none}.brand{font-size:.95rem}.stats-grid,.grid.cols-2,.grid.cols-3,.grid.cols-4{grid-template-columns:1fr}.hero{text-align:left}.lead{margin-left:0}.hero-actions{justify-content:flex-start}.hero-badges{justify-content:flex-start}}
+    @media(max-width:520px){.brand-name{display:none}}
   </style>
 </head>
 <body>
   <nav class="nav">
     <div class="container nav-inner">
-      <a class="brand" href="#home"><img src="assets/images/bft-logo.png" alt="Bright Future Technologies logo" /> Bright Future Technologies</a>
+      <a class="brand" href="#home"><img src="assets/images/bft-logo.png" alt="Bright Future Technologies logo" /> <span class="brand-name">Bright Future Technologies</span></a>
       <div class="nav-links">
-        <a href="#platform">Platform</a><a href="#services">Services</a><a href="#results">Results</a><a href="#portfolio">Portfolio</a><a href="#testimonials">Testimonials</a><a href="#contact" class="btn primary">Book a Call</a>
+        <a href="#platform">Platform</a><a href="#services">Services</a><a href="#results">Results</a><a href="#portfolio">Portfolio</a><a href="#testimonials">Testimonials</a><a href="#contact">Book a Call</a>
       </div>
+      <div class="nav-actions"><a class="nav-login" href="https://demo.brightfuturetechllc.com/" title="Log in to your BFT portal">Log in</a><a class="btn primary nav-trial" href="assets/web/assets/start-trial.html">Free trial</a></div>
     </div>
   </nav>
 
@@ -66,7 +69,8 @@
       <h1>Enterprise AI Operations and Cloud Automation Built to Scale</h1>
       <p class="lead">Bright Future Technologies delivers AI-powered operations platforms, Azure cloud engineering, enterprise automation, and custom software solutions for organizations that need technology to reduce manual work, improve visibility, and move faster.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="https://brightfuturetechllc.com/assets/web/assets/bft-services-demo.html" target="_blank" rel="noopener">Launch Live Demo</a>
+        <a class="btn primary" href="assets/BFT-App-Demo/index.html">Try the Demo</a>
+        <a class="btn secondary" href="assets/web/assets/start-trial.html">Start Free Trial</a>
         <a class="btn secondary" href="https://brightfuturetechllc.com/assets/web/assets/bft-voice-agent.html" target="_blank" rel="noopener">Talk to Onyx</a>
         <a class="btn secondary" href="assets/azure-cost-console/avd_cost_console.html" target="_blank" rel="noopener">Azure Cost Console</a>
         <a class="btn light" href="#contact">Schedule a Consultation</a>
@@ -105,7 +109,7 @@
         <div class="card dark-card"><i class="fa-solid fa-truck-pickup"></i><h3>Tow Dispatch</h3><p>Real-time tow dispatch workflow management for job intake, driver assignment, GPS visibility, incident tracking, and operational escalation.</p><div class="pill-list"><span>Job Intake</span><span>Driver Assignment</span><span>Escalation</span></div></div>
         <div class="card dark-card"><i class="fa-solid fa-notes-medical"></i><h3>Health Triage</h3><p>AI-assisted intake and triage workflow management for prioritizing requests, routing work, escalating urgent needs, and improving response consistency.</p><div class="pill-list"><span>Priority Queue</span><span>Routing</span><span>Consistency</span></div></div>
       </div>
-      <div class="cta"><h3>See the platform in action</h3><p>Review the live demo and walk through how BFT Services supports real operational workflows.</p><a class="btn light" href="https://brightfuturetechllc.com/assets/web/assets/bft-services-demo.html" target="_blank" rel="noopener">Launch Live Demo</a></div>
+      <div class="cta"><h3>See the platform in action</h3><p>Click through a sample tow and freight workspace, or start a free 14-day trial with your own drivers.</p><a class="btn light" href="assets/BFT-App-Demo/index.html">Try the Demo</a> <a class="btn light" href="assets/web/assets/start-trial.html">Start Free Trial</a></div>
     </div>
   </section>
 
@@ -142,7 +146,7 @@
       <h2>Portfolio and Live Work</h2>
       <p class="subtitle">A focused look at platforms, automation, AI, web presence, and media work.</p>
       <div class="grid cols-3">
-        <div class="card"><h3>BFT Services Platform</h3><p>AI-powered operations platform supporting freight, tow dispatch, and health triage workflows.</p><p><a href="https://brightfuturetechllc.com/assets/web/assets/bft-services-demo.html" target="_blank" rel="noopener">View Demo &#8594;</a></p></div>
+        <div class="card"><h3>BFT Services Platform</h3><p>AI-powered operations platform supporting freight, tow dispatch, and health triage workflows.</p><p><a href="assets/web/assets/bft-services-demo.html">See the Platform &#8594;</a></p></div>
         <div class="card"><h3>Onyx AI Voice Agent</h3><p>Conversational AI assistant demo built to show intake, dispatch, triage, and guided workflow support.</p><p><a href="https://brightfuturetechllc.com/assets/web/assets/bft-voice-agent.html" target="_blank" rel="noopener">Talk to Onyx &#8594;</a></p></div>
         <div class="card"><h3>Azure Cost Console</h3><p>FinOps tooling that surfaces Azure subscription spend by resource group, service, tag, and more without Portal clicks.</p><p><a href="azure-cost-console.html">View Project &#8594;</a></p></div>
         <div class="card"><h3>Personal Portfolio</h3><p>Executive technology portfolio for Azure, automation, AI solutions, and enterprise engineering work.</p><p><a href="https://mikalbright.com" target="_blank" rel="noopener">Visit Site &#8594;</a></p></div>

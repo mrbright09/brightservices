@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Start your free trial | BFT Services</title>
+<meta name="description" content="Start a free 14-day trial of BFT Services, AI dispatch for tow and freight operators. No credit card needed."/>
+<link rel="icon" href="../../images/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../images/bft-icon-512.png"><link rel="apple-touch-icon" href="../../images/bft-icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#04050d;--bg2:#080a14;--bg3:#0c0e1c;--accent:#00b4ff;--a12:rgba(0,180,255,.12);--a25:rgba(0,180,255,.25);--green:#00e676;--g12:rgba(0,230,118,.12);--red:#ff3d57;--text:#e2e8f4;--text2:#8899bb;--border:rgba(0,180,255,.14);--font-head:'Rajdhani',sans-serif;--font-body:'DM Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.5;min-height:100vh}
+a{color:var(--accent)}
+#nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;height:60px;background:rgba(4,5,13,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:20px;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-decoration:none}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.nav-login{padding:8px 16px;border-radius:8px;border:1px solid var(--a25);color:var(--text);font-size:14px;font-weight:600;text-decoration:none}
+main{max-width:640px;margin:0 auto;padding:32px 20px 60px}
+h1{font-family:var(--font-head);font-size:clamp(30px,6vw,42px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:10px}
+.sub{color:var(--text2);font-size:16px;margin-bottom:18px}
+.perks{list-style:none;display:grid;gap:8px;margin:0 0 24px}
+.perks li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.perks li::before{content:'\2713';color:var(--green);font-weight:700}
+form,.done{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wide{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--text)}
+.req{color:var(--accent)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--text);background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+fieldset{border:0;display:flex;flex-direction:column;gap:8px}
+legend{font-size:14px;font-weight:500;margin-bottom:6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{flex-direction:row;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg3);cursor:pointer;font-weight:500}
+.choices input{width:auto;accent-color:var(--accent)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px 22px;border-radius:12px;border:0;background:var(--accent);color:#04121f;font:inherit;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:var(--a12);color:var(--accent);border:1px solid var(--a25)}
+.fine{font-size:13px;color:var(--text2);margin-top:12px;text-align:center}
+.msg{font-size:14px;margin-top:12px;min-height:20px;text-align:center}
+.msg.err{color:var(--red)}
+.done{display:none}
+.done h2{font-family:var(--font-head);font-size:30px;color:#fff;margin-bottom:8px}
+.done p{color:var(--text2);margin-bottom:16px}
+.save{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.save h3{font-size:17px;color:#fff;margin-bottom:6px}
+.save ol{padding-left:20px;color:var(--text2);font-size:15px;display:grid;gap:4px;margin:8px 0 14px}
+.stack{display:grid;gap:10px}
+.alt{margin-top:22px;text-align:center;font-size:15px;color:var(--text2)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}form,.done{padding:18px}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="nav-logo" href="bft-services-demo.html"><span class="nav-dot"></span>BFT SERVICES</a>
+  <a class="nav-login" href="https://demo.brightfuturetechllc.com/" title="Already have an account? Log in to your BFT portal">Log in</a>
+</nav>
+
+<main>
+  <h1>Start your free 14-day trial</h1>
+  <p class="sub">AI dispatch for tow and freight crews. Tell us a little about your operation and we'll set up your own workspace.</p>
+  <ul class="perks">
+    <li>No credit card and nothing to install. It runs in your phone or computer browser.</li>
+    <li>We set up your workspace and send you an admin key so you can add your drivers and trucks.</li>
+    <li>Talk to a real person at BFT if you get stuck.</li>
+  </ul>
+
+  <form id="trial-form" novalidate>
+    <div class="grid">
+      <label>Your name <span class="req" aria-hidden="true">*</span><input name="name" autocomplete="name" required maxlength="80"></label>
+      <label>Company name <span class="req" aria-hidden="true">*</span><input name="company" autocomplete="organization" required maxlength="100"></label>
+      <label>Email <span class="req" aria-hidden="true">*</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120"></label>
+      <label>Mobile phone <span class="req" aria-hidden="true">*</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30"></label>
+
+      <fieldset class="wide">
+        <legend>What do you run? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="choices">
+          <label><input type="radio" name="interest" value="Tow Dispatch" required> Tow</label>
+          <label><input type="radio" name="interest" value="Freight Command"> Freight</label>
+          <label><input type="radio" name="interest" value="Tow + Freight"> Both</label>
+        </div>
+      </fieldset>
+
+      <label>Your role
+        <select name="role">
+          <option value="">Choose one</option>
+          <option>Owner</option><option>Dispatcher</option><option>Driver / owner-operator</option><option>Office or fleet manager</option><option>Other</option>
+        </select>
+      </label>
+      <label>Trucks in your fleet
+        <select name="fleet">
+          <option value="">Choose one</option>
+          <option>1</option><option>2 to 5</option><option>6 to 15</option><option>16 to 50</option><option>More than 50</option>
+        </select>
+      </label>
+      <label>City and state<input name="city" autocomplete="address-level2" maxlength="80" placeholder="e.g. Lawrenceville, GA"></label>
+      <label>Best way to reach you
+        <select name="contactPref">
+          <option>Call</option><option>Text</option><option>Email</option>
+        </select>
+      </label>
+      <label class="wide">Anything we should know? (optional)<textarea name="notes" rows="3" maxlength="800" placeholder="What slows your dispatch down today?"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <div style="margin-top:18px"><button class="btn" type="submit">Start my free trial</button></div>
+    <p class="msg" id="trial-msg" role="status" aria-live="polite"></p>
+    <p class="fine">We only use your info to set up and support your trial. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
+  </form>
+
+  <section class="done" id="done" tabindex="-1" aria-live="polite">
+    <h2>You're signed up</h2>
+    <p id="done-msg">Thanks! We'll reach out to set up your workspace and send your admin key. Once you have it, log in to the BFT portal to add your drivers.</p>
+    <a class="btn" href="https://demo.brightfuturetechllc.com/" target="_blank" rel="noopener">Open the BFT portal</a>
+
+    <div class="save">
+      <h3>Save the portal so it's one tap away</h3>
+      <div id="save-phone">
+        <ol id="save-ios" hidden><li>Open the portal in Safari.</li><li>Tap the Share button.</li><li>Tap <strong>Add to Home Screen</strong>.</li></ol>
+        <ol id="save-android" hidden><li>Open the portal in Chrome.</li><li>Tap the three-dot menu.</li><li>Tap <strong>Add to Home screen</strong>.</li></ol>
+      </div>
+      <div class="stack" id="save-desktop" hidden>
+        <button class="btn ghost" type="button" id="dl-shortcut">Download a desktop shortcut</button>
+        <p class="fine" style="margin-top:0">Or press <strong id="bm-keys">Ctrl+D</strong> on the portal page to bookmark it.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="alt">Want to look around first? <a href="../../BFT-App-Demo/index.html">Try the demo</a></p>
+</main>
+
+<script>
+(function () {
+  var PORTAL = 'https://demo.brightfuturetechllc.com/';
+  var f = document.getElementById('trial-form'), msg = document.getElementById('trial-msg');
+  var done = document.getElementById('done');
+
+  function showSaveSteps() {
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+    var isAndroid = /Android/.test(ua);
+    if (isIOS) document.getElementById('save-ios').hidden = false;
+    else if (isAndroid) document.getElementById('save-android').hidden = false;
+    else {
+      document.getElementById('save-desktop').hidden = false;
+      var isMac = /Mac/.test(navigator.platform || ua);
+      document.getElementById('bm-keys').textContent = isMac ? 'Cmd+D' : 'Ctrl+D';
+      // A .url shortcut opens in the default browser on Windows; on a Mac, bookmarking works better.
+      if (isMac) document.getElementById('dl-shortcut').hidden = true;
+    }
+  }
+
+  document.getElementById('dl-shortcut').addEventListener('click', function () {
+    var body = '[InternetShortcut]\r\nURL=' + PORTAL + '\r\nIconIndex=0\r\nIconFile=https://brightfuturetechllc.com/assets/images/favicon.ico\r\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([body], { type: 'application/internet-shortcut' }));
+    a.download = 'BFT Portal.url';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = {};
+    new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
+    if (!d.name || !d.company || !d.phone || !d.interest || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) {
+      msg.className = 'msg err';
+      msg.textContent = 'Please fill in your name, company, email, phone and what you run.';
+      return;
+    }
+    // Same fields the services page already sends to the BFT API, plus the extra answers folded into "message".
+    var extra = [
+      d.role ? 'Role: ' + d.role : '',
+      d.fleet ? 'Trucks: ' + d.fleet : '',
+      d.city ? 'Location: ' + d.city : '',
+      'Best way to reach: ' + (d.contactPref || 'Call'),
+      d.notes ? 'Notes: ' + d.notes : ''
+    ].filter(Boolean).join('\n');
+    var payload = {
+      name: d.name, company: d.company, email: d.email, phone: d.phone,
+      interest: d.interest, website: d.website || '',
+      message: 'FREE TRIAL SIGN-UP\n' + extra,
+      source: 'Free trial sign-up'
+    };
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    msg.className = 'msg'; msg.textContent = 'Sending...';
+    fetch('https://api.brightfuturetechllc.com/api/leads', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (r.status === 429) throw new Error('Too many sign-ups from this network. Please try again later.');
+      if (!r.ok) return r.text().then(function (t) { throw new Error(t || 'Something went wrong.'); });
+      f.style.display = 'none';
+      done.style.display = 'block';
+      showSaveSteps();
+      done.focus();
+    }).catch(function (err) {
+      msg.className = 'msg err';
+      msg.textContent = (err && err.message) || 'Could not send. Please try again in a moment.';
+    }).finally(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
