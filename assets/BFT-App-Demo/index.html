@@ -951,6 +951,33 @@ tbody tr{cursor:pointer;}
 .dapp-banner .dapp-go{margin-left:auto;color:var(--accent);font-weight:600;white-space:nowrap}
 #dapp-btn{flex-shrink:0;white-space:nowrap}
 @media(max-width:600px){#dapp-btn{display:none!important}}
+.lb-note{font-size:12.5px;color:var(--text2);background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:0 0 14px;line-height:1.5}
+.lb-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 16px;background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:14px;margin:14px 0}
+.lb-rt{grid-column:1/-1;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--text2)}
+.lb-rules label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--text2)}
+.lb-rules label span{display:flex;align-items:center;gap:6px;color:var(--text2)}
+.lb-rules input,.lb-rules select{background:var(--bg,transparent);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:7px 9px;font-size:13px;min-width:0;flex:1}
+.lb-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;padding-bottom:10px}
+.lb-card{background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.lb-card.pass{opacity:.78}
+.lb-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lb-id{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:12.5px}
+.lb-src{font-size:10.5px;color:var(--text3);border:1px solid var(--border);border-radius:999px;padding:2px 7px}
+.lb-st{margin-left:auto;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid}
+.lb-lane{font-size:16px;font-weight:700;color:var(--text)}
+.lb-meta{font-size:12px;color:var(--text2);line-height:1.45}
+.lb-drive{display:flex;gap:8px;flex-wrap:wrap}
+.lb-drive span{font-size:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:5px 8px;color:var(--text)}
+.lb-drive b{color:var(--orange);font-weight:600}
+.lb-bid{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:8px}
+.lb-posted{font-size:12px;color:var(--text2)}
+.lb-sugg{font-size:20px;font-weight:700;color:var(--green)}
+.lb-sugg small{font-size:12px;color:var(--text2);font-weight:500}
+.lb-why{margin:0;padding-left:16px;font-size:12px;color:var(--text2);line-height:1.5}
+.lb-act{display:flex;gap:8px;flex-wrap:wrap}
+.lb-act button{flex:1;min-width:84px;padding:9px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text)}
+.lb-act .ok{background:var(--accent);border-color:var(--accent);color:#001018}
+.lb-act input{width:110px;flex:0 0 auto;background:transparent;border:1px solid var(--border);border-radius:9px;color:var(--text);padding:8px;font-size:13px}
 </style>
 <script src="/site-config.js"></script>
 </head>
@@ -1059,6 +1086,10 @@ tbody tr{cursor:pointer;}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="13" height="11"/><path d="M14 7h5l3 3v5h-8V7z"/><circle cx="4.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
       Freight
     </div>
+    <div class="ni" onclick="navTo('loadboard',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.5"/></svg>
+      Load Board<div class="nbadge" id="lbb">AI</div>
+    </div>
     <div class="ni" onclick="navTo('health',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       Health Triage<div class="nbadge" id="hb">2</div>
@@ -1139,7 +1170,7 @@ tbody tr{cursor:pointer;}
   </div>
   <div class="tc">
     <div class="tb"><div class="tt">Active Jobs</div><input class="si" placeholder="Search..." oninput="filterT(this,'tow-body')"/></div>
-    <table><thead><tr><th>ID</th><th>Type</th><th>Customer</th><th class="hm">Vehicle</th><th class="hm">Location</th><th class="hm">Driver</th><th>Status</th><th>Priority</th><th class="hm">Insurance</th><th class="hm">Photos</th><th class="hm">ETA</th></tr></thead>
+    <table><thead><tr><th>ID</th><th>Type</th><th>Customer</th><th class="hm">Vehicle</th><th class="hm">Location</th><th class="hm">Driver</th><th>Status</th><th>Priority</th><th class="hm">Insurance</th><th class="hm">Photos</th><th>Drive time</th></tr></thead>
     <tbody id="tow-body"></tbody></table>
   </div>
 </div>
@@ -1203,9 +1234,34 @@ tbody tr{cursor:pointer;}
 
   <div class="tc">
     <div class="tb"><div class="tt">Active Loads</div><input class="si" placeholder="Search..." oninput="filterT(this,'freight-body')"/></div>
-    <table><thead><tr><th>Load ID</th><th>PO Number</th><th>Driver</th><th>Origin</th><th class="hm">Destination</th><th class="hm">Weight</th><th class="hm">EDOD</th><th class="hm">EDOA</th><th>Status</th><th class="hm">ETA</th></tr></thead>
+    <table><thead><tr><th>Load ID</th><th>PO Number</th><th>Driver</th><th>Origin</th><th class="hm">Destination</th><th class="hm">Weight</th><th class="hm">EDOD</th><th class="hm">EDOA</th><th>Status</th><th>Drive time</th></tr></thead>
     <tbody id="freight-body"></tbody></table>
   </div>
+</div>
+
+<!-- LOAD BOARD (AI bid suggestions) -->
+<div class="view" id="view-loadboard">
+  <div class="ph">
+    <div><div class="pt">Load Board</div><div class="ps">Onyx suggests a bid on each posted load. Nothing goes out until you approve it.</div></div>
+  </div>
+  <div class="lb-note">These are sample loads. In your workspace they come from the load boards you connect (DAT and Truckstop each approve API access first). Drive time to pickup comes from your trucks' live locations.</div>
+  <div class="sg">
+    <div class="sc" style="--al:var(--accent)"><div class="sl">Loads to review</div><div class="sv" id="lb-open">0</div><div class="sd">match your trucks</div></div>
+    <div class="sc" style="--al:var(--orange)"><div class="sl">Bids sent</div><div class="sv" id="lb-sent">0</div><div class="sd">approved by you</div></div>
+    <div class="sc" style="--al:var(--green)"><div class="sl">Booked</div><div class="sv" id="lb-won">0</div><div class="sd" id="lb-rate">no loads booked yet</div></div>
+  </div>
+  <div class="lb-rules">
+    <div class="lb-rt">Your bid rules</div>
+    <label>Lowest rate I'll take<span><input type="number" id="lb-floor" value="2.40" step="0.05" min="1" max="6" oninput="renderLoadBoard()"/> $/mi</span></label>
+    <label>Most empty miles to pickup<span><input type="number" id="lb-dead" value="75" step="5" min="0" max="400" oninput="renderLoadBoard()"/> mi</span></label>
+    <label>Lanes to avoid<span><input type="text" id="lb-avoid" value="FL" maxlength="40" oninput="renderLoadBoard()" placeholder="e.g. FL, TX"/></span></label>
+    <label>Approval<span><select id="lb-mode" onchange="renderLoadBoard()">
+      <option value="suggest" selected>Suggest only, I approve every bid</option>
+      <option value="over3k">Send under $3,000, ask me above</option>
+      <option value="auto" disabled>Full auto (after load board access)</option>
+    </select></span></label>
+  </div>
+  <div id="lb-list" class="lb-list"></div>
 </div>
 
 <!-- HEALTH -->
@@ -1847,12 +1903,12 @@ function dismissSplash(){
    ?module=tow|freight|health|assets|all in the URL skips the picker. */
 const DEMO_MODULES={
   tow:{label:'Tow only',views:['tow','drivers','role-driver']},
-  freight:{label:'Freight only',views:['freight','drivers']},
+  freight:{label:'Freight only',views:['freight','loadboard','drivers']},
   health:{label:'EMS only',views:['health','role-nurse']},
   assets:{label:'Assets only',views:['assets','role-tracker']},
   all:{label:'All modules',views:null}
 };
-const MODULE_SCOPED_VIEWS=['tow','freight','health','assets','drivers','role-driver','role-nurse','role-tracker'];
+const MODULE_SCOPED_VIEWS=['tow','freight','loadboard','health','assets','drivers','role-driver','role-nurse','role-tracker'];
 let currentModule='all';
 function niView(el){const m=(el.getAttribute('onclick')||'').match(/navTo\('([^']+)'/);return m?m[1]:null;}
 function applyModule(mod,goToFirst){
@@ -1891,7 +1947,9 @@ function chooseModule(mod){
 function afterSplash(){
   const q=new URLSearchParams(location.search).get('module');
   let saved=null; try{saved=localStorage.getItem('bft_demo_module');}catch(e){}
-  if(q&&DEMO_MODULES[q]){applyModule(q,true);let seen=false;try{seen=localStorage.getItem('bft_demo_tour_done')==='1';}catch(e){}if(!seen)setTimeout(startTour,350);}
+  const vq=new URLSearchParams(location.search).get('view');
+  const vEl=vq&&[...document.querySelectorAll('#sidebar .ni')].find(n=>niView(n)===vq);
+  if(q&&DEMO_MODULES[q]){applyModule(q,true);if(vEl&&vEl.style.display!=='none'){navTo(vq,vEl);return;}let seen=false;try{seen=localStorage.getItem('bft_demo_tour_done')==='1';}catch(e){}if(!seen)setTimeout(startTour,350);}
   else if(saved&&DEMO_MODULES[saved]){applyModule(saved,true);}
   else openModPicker();
 }
@@ -2414,6 +2472,23 @@ function priCls(p){return{Critical:'pc',High:'ph2',Medium:'pm',Low:'pl'}[p]||'pm
 function stsCls(s){const m={'En Route':'pe','Onsite':'pa','Waiting':'pw','Critical':'pc','In Transit':'pe','Loading':'pa','Staged':'pw','In Treatment':'pa','Awaiting':'pe','Intake':'pw','Completed':'pco','Cancelled':'pco','Discharged':'pco'};return m[s]||'pw';}
 const painCol=p=>p>=9?'var(--red)':p>=7?'#ff6b35':p>=5?'var(--orange)':'var(--green)';
 
+/* Drive time on every job. Sample times here; the live app gets them from a routing service. */
+const TOW_NEAREST={'TOW-1043':{t:'11 min',u:'D-04 Marcus Hill'}};
+const FREIGHT_TO_PICKUP={'F-089':'35 min'};
+function fmtDrive(min){min=Math.round(min);const h=Math.floor(min/60),m=min%60;return h?`${h}h ${String(m).padStart(2,'0')}m`:`${m} min`;}
+function driveTow(j){
+  if(['Completed','Cancelled'].includes(j.status))return '—';
+  if(j.status==='Onsite')return 'On scene';
+  if(j.status==='Waiting'||j.driver==='Unassigned'){const n=TOW_NEAREST[j.id];return n?`${n.t}<br><span style="font-size:10.5px;color:var(--text2)">nearest: ${n.u.replace(/^D-\d+ /,'')}</span>`:'<span style="color:var(--text2)">Finding truck</span>';}
+  return `${j.eta}<br><span style="font-size:10.5px;color:var(--text2)">to pickup</span>`;
+}
+function driveFreight(l){
+  const trip=fmtDrive(l.miles/55*60);
+  if(l.status==='In Transit')return `${l.eta}<br><span style="font-size:10.5px;color:var(--text2)">to delivery</span>`;
+  if(l.status==='Loading')return `At pickup<br><span style="font-size:10.5px;color:var(--text2)">${trip} trip</span>`;
+  return `${FREIGHT_TO_PICKUP[l.id]||'—'} to pickup<br><span style="font-size:10.5px;color:var(--text2)">${trip} trip</span>`;
+}
+
 function renderTow(){
   const active=S.tow.filter(j=>!['Completed','Cancelled'].includes(j.status));
   document.getElementById('ts-active').textContent=active.length;
@@ -2434,7 +2509,7 @@ function renderTow(){
       <td>${pillHtml(priCls(j.priority),j.priority)}</td>
       <td class="hm" style="font-size:12px">${j.insurance||'—'}<br/><span style="color:var(--text2);font-size:11px">${j.policy||''}</span></td>
       <td class="hm">${j.photos&&j.photos.length>0?`<span style="color:var(--green);font-family:'JetBrains Mono',monospace;font-size:11px">&#128247; ${j.photos.length}</span>`:`<span style="color:var(--text3);font-size:11px">—</span>`}</td>
-      <td class="hm mono" style="color:var(--orange)">${j.eta}</td>
+      <td class="mono" style="color:var(--orange);white-space:nowrap">${driveTow(j)}</td>
     </tr>`).join('');
 }
 
@@ -2459,7 +2534,7 @@ function renderFreight(){
       <td><select class="ssel" onchange="updateFreightSt('${l.id}',this.value)" onclick="event.stopPropagation()">
         ${['In Transit','Loading','Staged','Completed'].map(s=>`<option${s===l.status?' selected':''}>${s}</option>`).join('')}
       </select></td>
-      <td class="hm mono" style="color:var(--orange)">${l.eta}</td>
+      <td class="mono" style="color:var(--orange);white-space:nowrap">${driveFreight(l)}</td>
     </tr>`).join('');
   document.getElementById('freight-cp').innerHTML=active.slice(0,3).map(l=>`
     <tr><td class="mono" style="color:var(--accent)">#${l.id}</td>
@@ -2974,7 +3049,87 @@ function checkoutAsset(id){
   showToast('ok', a.name + ' checked out to you');
 }
 
-function renderAll(){renderTow();renderFreight();renderHealth();renderInterest();renderAssets();renderDrivers();renderDriverView();renderNurseView();renderTrackerView();}
+function renderAll(){renderLoadBoard();renderTow();renderFreight();renderHealth();renderInterest();renderAssets();renderDrivers();renderDriverView();renderNurseView();renderTrackerView();}
+
+
+/* ══════════ LOAD BOARD · AI BID SUGGESTIONS ══════════
+   Sample loads. Onyx suggests a bid from lane history, drive time to pickup,
+   truck availability and your rules. Nothing is sent until you approve. */
+const LB_LOADS=[
+  {id:'LB-501',src:'DAT sample',o:'Dalton, GA',dst:'Nashville, TN',miles:236,wt:'42,000 lb',eq:'Dry van',pick:'Tomorrow 7:00 AM',posted:640,sugg:705,
+   truck:'Unit 07 · D. Monroe',dead:38,why:['This lane averaged $2.95/mi over the last 30 days','Unit 07 is free at 5:30 AM with enough driving hours','GA → TN is one of your preferred lanes'],chance:'Good'},
+  {id:'LB-502',src:'Truckstop sample',o:'Atlanta, GA',dst:'Charlotte, NC',miles:245,wt:'36,500 lb',eq:'Dry van',pick:'Today 3:00 PM',posted:590,sugg:660,
+   truck:'Unit 04 · T. Harris',dead:12,why:['Posted rate is below the lane average of $2.74/mi','Unit 04 is 12 miles away and empties at 1:30 PM','Charlotte has steady freight back to Atlanta'],chance:'Good'},
+  {id:'LB-503',src:'DAT sample',o:'Macon, GA',dst:'Jacksonville, FL',miles:240,wt:'40,000 lb',eq:'Dry van',pick:'Tomorrow 9:00 AM',posted:520,sugg:600,
+   truck:'Unit 11 · R. Simmons',dead:18,why:['Short drive to pickup','Little freight back out of Jacksonville this week'],chance:'Fair'},
+  {id:'LB-504',src:'Truckstop sample',o:'Savannah, GA',dst:'Birmingham, AL',miles:360,wt:'44,000 lb',eq:'Dry van',pick:'Tomorrow 6:00 AM',posted:1080,sugg:1110,
+   truck:'Unit 11 · R. Simmons',dead:165,why:['Strong rate at $3.00/mi','Closest free truck is 165 miles away'],chance:'Fair'},
+  {id:'LB-505',src:'DAT sample',o:'Atlanta, GA',dst:'Dallas, TX',miles:780,wt:'38,000 lb',eq:'Dry van',pick:'Dec 29, 8:00 AM',posted:2650,sugg:3050,
+   truck:'Unit 04 · T. Harris',dead:12,why:['Long haul over a holiday week usually pays more','Unit 04 can run it with one overnight stop','Dallas reloads back east are plentiful'],chance:'Fair'},
+  {id:'LB-506',src:'Truckstop sample',o:'Chattanooga, TN',dst:'Atlanta, GA',miles:118,wt:'22,000 lb',eq:'Dry van',pick:'Tomorrow 2:00 PM',posted:380,sugg:395,
+   truck:'Unit 07 · D. Monroe',dead:20,why:['Fits right after LB-501 if that books','Brings Unit 07 home for the weekend'],chance:'Good'}
+];
+const LB_STATE={};  // id -> {status, bid}
+const lbDriveMin=mi=>mi/50*60+5;
+function lbRules(){
+  const n=(id,def)=>{const v=parseFloat((document.getElementById(id)||{}).value);return isNaN(v)?def:v;};
+  const av=((document.getElementById('lb-avoid')||{}).value||'').toUpperCase().split(/[,\s]+/).filter(Boolean);
+  return {floor:n('lb-floor',2.4),dead:n('lb-dead',75),avoid:av,mode:(document.getElementById('lb-mode')||{}).value||'suggest'};
+}
+function lbEval(l,r){
+  const st=l.dst.split(',').pop().trim().toUpperCase();
+  if(r.avoid.includes(st))return {pass:`${st} is on your avoid list`};
+  if(l.dead>r.dead)return {pass:`${l.dead} empty miles to pickup is over your ${r.dead} mile limit`};
+  const mine=LB_STATE[l.id]&&LB_STATE[l.id].bid;
+  let bid=mine||l.sugg, raised=false, below=false;
+  if(bid/l.miles<r.floor){ if(mine) below=true; else {bid=Math.ceil(r.floor*l.miles/5)*5;raised=true;} }
+  return {bid,raised,below,needsOk:r.mode==='suggest'||bid>=3000||below};
+}
+function lbMoney(n){return '$'+Math.round(n).toLocaleString();}
+function renderLoadBoard(){
+  const list=document.getElementById('lb-list'); if(!list)return;
+  const r=lbRules(); let open=0,sent=0,won=0,wonRate=[];
+  list.innerHTML=LB_LOADS.map(l=>{
+    const e=lbEval(l,r), s=LB_STATE[l.id]||{};
+    if(s.status==='sent')sent++; if(s.status==='won'){sent++;won++;wonRate.push(s.bid/l.miles);}
+    if(!e.pass&&!s.status)open++;
+    const drive=fmtDrive(lbDriveMin(l.dead)), trip=fmtDrive(l.miles/55*60);
+    let badge,act;
+    if(s.status==='won'){badge=['Booked','var(--green)'];act=`<div class="lb-meta">Booked at ${lbMoney(s.bid)}. It's on the Freight board for ${l.truck.split(' · ')[1]}.</div>`;}
+    else if(s.status==='sent'){badge=['Bid sent','var(--orange)'];act=`<div class="lb-meta">Bid of ${lbMoney(s.bid)} sent. Waiting on the broker.</div>`;}
+    else if(s.status==='passed'){badge=['Passed','var(--text3)'];act=`<div class="lb-act"><button onclick="lbUndo('${l.id}')">Undo</button></div>`;}
+    else if(e.pass){badge=['Onyx says pass','var(--text3)'];act=`<div class="lb-meta">${e.pass}.</div><div class="lb-act"><button onclick="lbForce('${l.id}')">Bid anyway</button></div>`;}
+    else if(s.edit){badge=['Your call','var(--accent)'];act=`<div class="lb-act"><input type="number" id="lb-in-${l.id}" value="${e.bid}" step="5" min="1" aria-label="Your bid in dollars"/><button class="ok" onclick="lbSaveEdit('${l.id}')">Save</button><button onclick="lbCancelEdit('${l.id}')">Cancel</button></div>`;}
+    else{badge=e.needsOk?['Needs your OK','var(--accent)']:['Ready to send','var(--green)'];
+      act=`<div class="lb-act"><button class="ok" onclick="lbApprove('${l.id}')">Approve ${lbMoney(e.bid)}</button><button onclick="lbEdit('${l.id}')">Change</button><button onclick="lbPass('${l.id}')">Pass</button></div>`;}
+    const bid=e.pass?l.sugg:e.bid;
+    return `<div class="lb-card${e.pass&&!s.status?' pass':''}">
+      <div class="lb-top"><span class="lb-id">${l.id}</span><span class="lb-src">${l.src}</span><span class="lb-st" style="color:${badge[1]};border-color:${badge[1]}">${badge[0]}</span></div>
+      <div class="lb-lane">${l.o} → ${l.dst}</div>
+      <div class="lb-meta">${l.miles} mi · ${l.wt} · ${l.eq} · pickup ${l.pick}<br>Best truck: ${l.truck}</div>
+      <div class="lb-drive"><span>To pickup <b>${drive}</b> (${l.dead} mi empty)</span><span>Trip <b>${trip}</b></span></div>
+      <div class="lb-bid"><span class="lb-posted">Posted ${lbMoney(l.posted)} ($${(l.posted/l.miles).toFixed(2)}/mi)</span>
+        <span class="lb-sugg">${lbMoney(bid)} <small>Onyx suggests · $${(bid/l.miles).toFixed(2)}/mi · chance ${l.chance.toLowerCase()}</small></span></div>
+      <ul class="lb-why">${l.why.map(w=>`<li>${w}</li>`).join('')}${e.raised?'<li>Raised to your lowest rate</li>':''}${e.below?'<li>Your bid is below your lowest rate</li>':''}</ul>
+      ${act}
+    </div>`;
+  }).join('');
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  set('lb-open',open); set('lb-sent',sent); set('lb-won',won);
+  set('lb-rate',wonRate.length?`avg $${(wonRate.reduce((a,b)=>a+b,0)/wonRate.length).toFixed(2)}/mi`:'no loads booked yet');
+}
+function lbApprove(id){
+  const l=LB_LOADS.find(x=>x.id===id), e=lbEval(l,lbRules()); if(e.pass&&!(LB_STATE[id]&&LB_STATE[id].force))return;
+  LB_STATE[id]={status:'sent',bid:e.bid||l.sugg};
+  renderLoadBoard(); showToast('ok',`Bid of ${lbMoney(LB_STATE[id].bid)} on ${id} sent (sample)`);
+  setTimeout(()=>{const s=LB_STATE[id]; if(s&&s.status==='sent'&&l.chance==='Good'){s.status='won';renderLoadBoard();showToast('ok',`${id} booked at ${lbMoney(s.bid)} (sample)`);}},2500);
+}
+function lbPass(id){LB_STATE[id]={status:'passed'};renderLoadBoard();}
+function lbUndo(id){delete LB_STATE[id];renderLoadBoard();}
+function lbEdit(id){LB_STATE[id]=Object.assign({},LB_STATE[id],{edit:true});renderLoadBoard();}
+function lbCancelEdit(id){if(LB_STATE[id])delete LB_STATE[id].edit;renderLoadBoard();}
+function lbSaveEdit(id){const v=parseFloat(document.getElementById('lb-in-'+id).value);LB_STATE[id]={bid:(v>0?Math.round(v):undefined)};renderLoadBoard();}
+function lbForce(id){const l=LB_LOADS.find(x=>x.id===id);LB_STATE[id]={status:'sent',bid:l.sugg,force:true};renderLoadBoard();showToast('ok',`Bid of ${lbMoney(l.sugg)} on ${id} sent (sample)`);}
 
 /* ══════════ LIVE UPDATES ══════════ */
 function updateTowSt(id,val){const j=S.tow.find(x=>x.id===id);if(j){j.status=val;renderTow();showToast('info',`${id} → ${val}`);}}

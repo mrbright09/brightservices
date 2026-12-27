@@ -251,18 +251,18 @@ const BRAND={tow:'TOW',freight:'FREIGHT',assets:'ASSETS'};
 function freshJobs(){return {
   tow:[
     {id:'T-1046',title:'Breakdown · 2017 Red Chevrolet Malibu',plate:'TDF3359',cust:'Derrick Owens',note:'Overheating, coolant leak. Parked in loading zone.',
-     a:{l:'Pickup',v:'Lawrenceville Square, 129 E Pike St, Lawrenceville, GA'},b:{l:'Drop-off',v:'Gwinnett Tech Auto, 5150 Sugarloaf Pkwy, Lawrenceville, GA'},
+     a:{l:'Pickup',v:'Lawrenceville Square, 129 E Pike St, Lawrenceville, GA',t:'12 min'},b:{l:'Drop-off',v:'Gwinnett Tech Auto, 5150 Sugarloaf Pkwy, Lawrenceville, GA',t:'9 min'},
      step:0,eta:'12 min',photos:[],log:[]},
     {id:'T-1047',title:'Lock-out · 2021 Silver Toyota Camry',plate:'RKM4410',cust:'Angela Price',note:'Keys locked inside. Customer waiting at the car.',
-     a:{l:'Service at',v:'Sugarloaf Mills, 5900 Sugarloaf Pkwy, Lawrenceville, GA'},b:null,
+     a:{l:'Service at',v:'Sugarloaf Mills, 5900 Sugarloaf Pkwy, Lawrenceville, GA',t:'25 min'},b:null,
      step:0,eta:'25 min',photos:[],log:[],flow:['Assigned','En route','On scene','Completed']}
   ],
   freight:[
     {id:'L-2203',title:'Carpet rolls (40 rolls)',sub:'44,800 lb · 132 mi · BOL-220377',
-     a:{l:'Pickup · Dalton Carpet Mills',v:'1100 Abutment Rd, Dalton, GA'},b:{l:'Delivery · Music City Flooring Depot',v:'Nashville, TN'},
+     a:{l:'Pickup · Dalton Carpet Mills',v:'1100 Abutment Rd, Dalton, GA',t:'1h 35m'},b:{l:'Delivery · Music City Flooring Depot',v:'Nashville, TN',t:'2h 50m'},
      step:0,eta:'On schedule',photos:[],log:[]},
     {id:'L-2204',title:'Palletized tile (18 pallets)',sub:'38,200 lb · 210 mi · BOL-220391',
-     a:{l:'Pickup · Peach State Tile',v:'Calhoun, GA'},b:{l:'Delivery · Gulf Coast Floors',v:'Montgomery, AL'},
+     a:{l:'Pickup · Peach State Tile',v:'Calhoun, GA',t:'45 min'},b:{l:'Delivery · Gulf Coast Floors',v:'Montgomery, AL',t:'3h 40m'},
      step:0,eta:'Tomorrow 7:00 AM',photos:[],log:[]}
   ],
   assets:[
@@ -287,7 +287,7 @@ const COPY={
   assets:{p:'This is what your crew uses to check trucks, tools and devices in and out. Scan a tag, tap through it, and watch the office update on the right.',h:'What the office sees',s:'Everyone can see who has each item, where it is and what needs service, without walking the yard.',
     how:['Sign in with the work account your company gives you.','Scan the tag on a truck, tool or device. In this demo you pick a sample tag.','Check it out to yourself, or check it back in with its condition.','Report damage or log service from the same screen. The office sees it right away.']}
 };
-COPY.freight=COPY.tow;
+COPY.freight=Object.assign({},COPY.tow,{how:['Sign in with the work account your company gives you.','Approve or pass on loads Onyx suggests. Each shows drive time to pickup and a suggested rate.','Open a load. Pickup, delivery and drive times are already there.','Tap the big blue button at each step, and log weigh-station readings.']});
 function setMode(m){
   mode=m; openId=null;
   ['tow','freight','assets'].forEach(k=>$('m-'+k).classList.toggle('on',k===m));
@@ -320,6 +320,7 @@ function listView(){
   const L=jobs[mode];
   const open=L.filter(j=>!isDone(j)), done=L.filter(isDone);
   let h=`<div class="list"><h2>${mode==='tow'?'My calls':'My loads'} · ${open.length} open</h2>`;
+  if(mode==='freight') h+=bidList();
   if(!open.length) h+=`<div class="empty">All caught up. New ${mode==='tow'?'calls':'loads'} from dispatch show up here.<br><br><button class="sbtn" onclick="resetJobs()">Reset sample jobs</button></div>`;
   h+=open.map(jobCard).join('');
   if(done.length) h+=`<h2 style="margin-top:14px">Done today</h2>`+done.map(jobCard).join('');
@@ -327,9 +328,34 @@ function listView(){
 }
 function jobCard(j){
   const s=statusOf(j);
-  const meta=mode==='tow'?`${esc(j.a.v)}<br>ETA ${esc(j.eta)}`:`${esc(j.a.v)} → ${esc(j.b.v)}<br>${esc(j.sub)}`;
+  const meta=mode==='tow'?`${esc(j.a.v)}<br>🕒 ${esc(j.a.t)} drive to ${esc(j.a.l.toLowerCase())}`:`${esc(j.a.v)} → ${esc(j.b.v)}<br>${esc(j.sub)}<br>🕒 ${esc(j.a.t)} to pickup · ${esc(j.b.t)} trip`;
   return `<button class="job" onclick="openJob('${j.id}')"><div class="card"><div class="row"><span class="jid" style="font-size:17px">${j.id}</span><span class="pill ${PILL[s]||'p-blue'}">${esc(s)}</span></div>
     <div class="jt" style="font-size:14.5px;margin-top:6px">${esc(j.title)}</div><div class="meta">${meta}</div></div></button>`;
+}
+/* Loads to bid: Onyx suggests a rate, the owner-operator approves from the phone. Sample loads. */
+const BIDS=[
+  {id:'LB-501',lane:'Dalton, GA → Nashville, TN',mi:236,pick:'Tomorrow 7:00 AM',drive:'50 min',dead:38,posted:640,sugg:705,why:'Lane averaged $2.95/mi this month. You are free at 5:30 AM.'},
+  {id:'LB-506',lane:'Chattanooga, TN → Atlanta, GA',mi:118,pick:'Tomorrow 2:00 PM',drive:'30 min',dead:20,posted:380,sugg:395,why:'Fits after LB-501 and gets you home for the weekend.'}
+];
+const bidState={};
+function bidList(){
+  let h=`<h2>Loads to bid · Onyx suggests</h2>`;
+  h+=BIDS.map(b=>{
+    const s=bidState[b.id];
+    const act=s==='sent'?`<div class="meta" style="color:var(--amber)">Bid of $${b.sugg} sent. Waiting on the broker.</div>`
+      :s==='pass'?`<div class="meta">Passed. <button class="sbtn" onclick="bidAct('${b.id}',null)">Undo</button></div>`
+      :`<div class="row" style="gap:8px;margin-top:8px"><button class="big" style="margin:0;padding:11px;font-size:14.5px;flex:1" onclick="bidAct('${b.id}','sent')">Approve $${b.sugg}</button><button class="sbtn" style="padding:11px 14px" onclick="bidAct('${b.id}','pass')">Pass</button></div>`;
+    return `<div class="card" style="margin-bottom:10px"><div class="row"><span class="jid" style="font-size:15px">${b.id}</span><span class="pill p-green">$${(b.sugg/b.mi).toFixed(2)}/mi</span></div>
+      <div class="jt" style="font-size:14.5px;margin-top:6px">${esc(b.lane)}</div>
+      <div class="meta" style="color:var(--t2);font-size:12.5px;margin-top:4px;line-height:1.45">${b.mi} mi · pickup ${esc(b.pick)}<br>🕒 ${esc(b.drive)} to pickup (${b.dead} mi empty) · posted $${b.posted}<br>${esc(b.why)}</div>${act}</div>`;
+  }).join('');
+  return h+`<h2 style="margin-top:14px">My loads</h2>`;
+}
+function bidAct(id,st){
+  const b=BIDS.find(x=>x.id===id); if(st)bidState[id]=st; else delete bidState[id];
+  if(st==='sent'){pushFeed(`<b>${id}</b> bid of $${b.sugg} approved by ${DRIVER.freight.name} and sent`);toast(`Bid of $${b.sugg} sent. In this demo nothing goes to a broker.`);}
+  if(st==='pass')pushFeed(`<b>${id}</b> passed by ${DRIVER.freight.name}`);
+  render(); renderDispatch();
 }
 function isDone(j){const f=flowOf(j);return j.step>=f.length-1&&!j.override;}
 function jobView(j){
@@ -354,7 +380,7 @@ function jobView(j){
   if(j.log.length) h+=`<div class="tl">${j.log.slice().reverse().map((e,i)=>`<div class="${i===0&&e.fresh?'new':''}"><span>${e.t}</span>${esc(e.m)}</div>`).join('')}</div>`;
   return h+'</div>';
 }
-function addr(x,isNext){return `<div class="addr${isNext?' next':''}"><div class="g"><div class="l">${esc(x.l)}</div><div class="v">${esc(x.v)}</div></div><button class="nav" onclick="navigate('${esc(x.v).replace(/'/g,'&#39;')}')">Navigate</button></div>`;}
+function addr(x,isNext){return `<div class="addr${isNext?' next':''}"><div class="g"><div class="l">${esc(x.l)}${x.t?` · <span style="color:var(--amber)">${esc(x.t)} drive</span>`:''}</div><div class="v">${esc(x.v)}</div></div><button class="nav" onclick="navigate('${esc(x.v).replace(/'/g,'&#39;')}')">Navigate</button></div>`;}
 
 /* ── Actions ── */
 function signIn(){signedIn[mode]=true;render();toast('Signed in. Dispatch sees you as available.');pushFeed(`${DRIVER[mode].name} signed in and is available`);renderDispatch();}
@@ -524,7 +550,7 @@ function renderDispatch(){
   const j=openId?cur():jobs[mode].find(x=>!isDone(x))||jobs[mode][0];
   const f=flowOf(j), s=statusOf(j);
   $('d-job').innerHTML=`<div class="dj"><div class="row"><b>${j.id}</b><span style="color:var(--t2)">· ${esc(DRIVER[mode].name)}</span><span class="pill ${PILL[s]||'p-blue'}">${esc(s)}</span></div>
-    <div class="eta">${mode==='tow'?`ETA ${esc(j.eta)}`:esc(j.eta)} · ${esc(j.title)}</div>
+    <div class="eta">🕒 ${esc((j.step>=(mode==='tow'?3:2)&&j.b?j.b:j.a).t||'')} drive · ${esc(j.title)}</div>
     <div class="steps">${f.map((_,i)=>`<i class="${i<=j.step?'done':''}"></i>`).join('')}</div></div>`;
   $('feed').innerHTML=feedItems.length?feedItems.map((x,i)=>`<div class="${i===0?'new':''}"><span>${x.t}</span>${x.html}</div>`).join('')
     :`<div>Updates from the driver's phone show up here.</div>`;
