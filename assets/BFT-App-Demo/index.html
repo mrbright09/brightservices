@@ -947,6 +947,10 @@ tbody tr{cursor:pointer;}
 @media(max-width:760px){#tbtn{display:none;}.tuser{display:none;}}
 @media(max-width:480px){#tour-btn{display:none;}}
 @media(max-width:400px){.tlive{display:none;}}
+.dapp-banner{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--accent);border-radius:12px;background:rgba(0,212,255,.06);color:var(--text);text-decoration:none;font-size:13.5px;line-height:1.4}
+.dapp-banner .dapp-go{margin-left:auto;color:var(--accent);font-weight:600;white-space:nowrap}
+#dapp-btn{flex-shrink:0;white-space:nowrap}
+@media(max-width:600px){#dapp-btn{display:none!important}}
 </style>
 <script src="/site-config.js"></script>
 </head>
@@ -1036,7 +1040,7 @@ tbody tr{cursor:pointer;}
   <div class="tlive"><div class="tldot"></div>SAMPLE DATA</div>
   <button class="tbtn" id="mod-chip" onclick="openModPicker()" title="Choose which part of BFT to explore" style="width:auto;padding:0 12px;font-size:13px;gap:6px"><span id="mod-chip-label">All modules</span> ▾</button><div class="tsp"></div>
   <div id="tclock"></div>
-  <button class="tbtn" onclick="startTour()" id="tour-btn" title="Take the tour" style="width:auto;padding:0 12px;font-size:13px">Tour</button><button class="tbtn" onclick="toggleTheme()" id="tbtn" title="Toggle theme">🌙</button>
+  <a class="tbtn" href="driver-app.html" id="dapp-btn" title="Try the driver phone app" style="width:auto;padding:0 12px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center">📱 Driver app</a><button class="tbtn" onclick="startTour()" id="tour-btn" title="Take the tour" style="width:auto;padding:0 12px;font-size:13px">Tour</button><button class="tbtn" onclick="toggleTheme()" id="tbtn" title="Toggle theme">🌙</button>
   <a class="tbtn hm" href="https://demo.brightfuturetechllc.com/" style="width:auto;padding:0 12px;text-decoration:none;font-size:13px" title="Log in to your BFT portal">Log in</a><a class="tbtn" href="https://brightfuturetechllc.com/assets/web/assets/start-trial.html" style="width:auto;padding:0 12px;text-decoration:none;font-size:13px;font-weight:600;background:var(--accent);color:#04121f;border-color:var(--accent)">Free trial</a><div class="tuser"><div class="tav">MB</div><span class="hm">Dispatcher</span></div>
 </div>
 
@@ -1330,6 +1334,7 @@ tbody tr{cursor:pointer;}
     </div>
     <div class="role-badge online">● ONLINE</div>
   </div>
+  <a href="driver-app.html" class="dapp-banner">📱 <span><b>See this on a driver's phone.</b> Open the driver app demo and tap through a tow or freight job.</span><span class="dapp-go">Open ›</span></a>
   <div class="sg" style="grid-template-columns:repeat(3,1fr)">
     <div class="sc" style="--al:var(--orange)"><div class="sl">My Jobs</div><div class="sv" id="rv-myjobs">0</div><div class="sd">active</div></div>
     <div class="sc" style="--al:var(--green)"><div class="sl">Completed</div><div class="sv" id="rv-done">0</div><div class="sd">today</div></div>
@@ -1374,6 +1379,7 @@ tbody tr{cursor:pointer;}
     </div>
     <div class="role-badge online">● ACTIVE</div>
   </div>
+  <a href="driver-app.html?mode=assets" class="dapp-banner">📱 <span><b>See this on a crew phone.</b> Open the phone app demo and scan a tag to check gear in or out.</span><span class="dapp-go">Open ›</span></a>
   <div class="sg" style="grid-template-columns:repeat(3,1fr)">
     <div class="sc" style="--al:var(--accent)"><div class="sl">Assigned to Me</div><div class="sv" id="rt-mine">0</div><div class="sd">items</div></div>
     <div class="sc" style="--al:var(--orange)"><div class="sl">Needs Return</div><div class="sv" id="rt-ret">0</div><div class="sd">overdue</div></div>
@@ -1513,7 +1519,7 @@ tbody tr{cursor:pointer;}
 </div>
 
 <footer class="demo-foot">
-  <div class="df-links"><a href="https://brightfuturetechllc.com/assets/web/assets/start-trial.html">Start free trial</a><a href="https://demo.brightfuturetechllc.com/">Log in</a><a href="#" onclick="startTour();return false;">Take the tour</a><a href="https://brightfuturetechllc.com/assets/web/assets/bft-services-demo.html">About BFT Services</a></div>
+  <div class="df-links"><a href="https://brightfuturetechllc.com/assets/web/assets/start-trial.html">Start free trial</a><a href="https://demo.brightfuturetechllc.com/">Log in</a><a href="#" onclick="startTour();return false;">Take the tour</a><a href="driver-app.html">Driver app</a><a href="https://brightfuturetechllc.com/assets/web/assets/bft-services-demo.html">About BFT Services</a></div>
   <div class="df-note">Sample data only. Nothing here changes a real account. &copy; Bright Future Technologies LLC</div>
 </footer>
 </div><!-- /main -->
@@ -1904,7 +1910,7 @@ function buildTour(){
     {sel:()=>visibleIn('.mc, .map-wrap'),title:'See where everyone is',text:'In your workspace, the map shows your own trucks and jobs. Here it is a sample map.'},
     {sel:()=>visibleIn('.tc'),title:'Every job in one list',text:'Change a status from the dropdown or tap an ID for details. Wide tables scroll sideways on a phone.'},
     {sel:()=>visibleIn('.ha .btn.pri, .ha .btn.dan'),title:'Add work in seconds',text:'Take a new call or load and pick a driver. Try it: nothing here touches a real account.'},
-    {sel:()=>{const v={tow:'role-driver',health:'role-nurse',assets:'role-tracker'}[m]||(m==='all'?'role-driver':null);if(!v)return null;return [...document.querySelectorAll('#sidebar .ni')].find(n=>niView(n)===v&&n.style.display!=='none');},mobileSidebar:true,title:'What your crew sees',text:'Drivers and medics get a simple view with just their own jobs, built for a phone.'},
+    {sel:()=>{const v={tow:'role-driver',health:'role-nurse',assets:'role-tracker'}[m]||(m==='all'?'role-driver':null);if(!v)return null;return [...document.querySelectorAll('#sidebar .ni')].find(n=>niView(n)===v&&n.style.display!=='none');},mobileSidebar:true,title:'What your crew sees',text:'Drivers and medics get a simple view with just their own jobs. Tap 📱 Driver app in the top bar to try the phone app itself.'},
     {sel:()=>document.getElementById('ai-fab'),title:'Ask Onyx',text:'Onyx is the built-in AI assistant. Ask in plain English, like "Which jobs are unassigned?" It answers from the sample data on screen.'},
     {sel:()=>document.querySelector('#topbar a[href*="start-trial"]'),title:'Try it with your own crew',text:'Start a free 14-day trial and we\'ll set up your workspace around the module you picked. Already a customer? Log in is right next to it.'}
   ];
