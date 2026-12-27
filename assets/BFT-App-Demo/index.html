@@ -917,6 +917,7 @@ tbody tr{cursor:pointer;}
 .mp-card:hover,.mp-card:focus-visible{border-color:var(--accent);outline:none;}
 .mp-card b{font-size:15px;} .mp-card span{font-size:12px;color:var(--text2);line-height:1.4;}
 .mp-card.all{grid-column:1/-1;}
+.mp-img{width:100%;height:92px;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#050a16;}
 .mp-foot{margin-top:14px;font-size:12px;color:var(--text3);text-align:center;}
 #tour{display:none;position:fixed;inset:0;z-index:950;}
 #tour.on{display:block;}
@@ -990,9 +991,9 @@ tbody tr{cursor:pointer;}
     <div class="mp-title" id="mp-title">What do you want to see?</div>
     <div class="mp-sub">Pick the work you run and the demo shows just that. You can switch any time from the top bar.</div>
     <div class="mp-grid">
-      <button class="mp-card" onclick="chooseModule('tow')"><b>🚛 Tow dispatch</b><span>Calls, drivers, ETAs and job status</span></button>
-      <button class="mp-card" onclick="chooseModule('freight')"><b>🚚 Freight</b><span>Loads, routes, weights and costs</span></button>
-      <button class="mp-card" onclick="chooseModule('health')"><b>🚑 EMS / triage</b><span>Ambulance dispatch and patient status</span></button>
+      <button class="mp-card" onclick="chooseModule('tow')"><img class="mp-img" src="tow-dispatch-realistic.svg" alt="" loading="lazy"/><b>🚛 Tow dispatch</b><span>Calls, drivers, ETAs and job status</span></button>
+      <button class="mp-card" onclick="chooseModule('freight')"><img class="mp-img" src="freight-command-realistic.svg" alt="" loading="lazy"/><b>🚚 Freight</b><span>Loads, routes, weights and costs</span></button>
+      <button class="mp-card" onclick="chooseModule('health')"><img class="mp-img" src="health-triage-realistic.svg" alt="" loading="lazy"/><b>🚑 EMS / triage</b><span>Ambulance dispatch and patient status</span></button>
       <button class="mp-card" onclick="chooseModule('assets')"><b>📦 Asset management</b><span>Equipment, check-out and service due</span></button>
       <button class="mp-card all" onclick="chooseModule('all')"><b>Show me everything</b><span>Every module in one workspace</span></button>
     </div>
@@ -1004,6 +1005,7 @@ tbody tr{cursor:pointer;}
 <div id="tour" aria-live="polite">
   <div id="tour-spot"></div>
   <div id="tour-card" role="dialog" aria-labelledby="tour-title">
+    <img id="tour-img" alt="" style="display:none;width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px;background:#050a16"/>
     <h4 id="tour-title"></h4>
     <p id="tour-text"></p>
     <div class="tour-foot">
@@ -1887,14 +1889,14 @@ function buildTour(){
   const m=currentModule;
   const name={tow:'tow dispatch',freight:'freight',health:'EMS dispatch',assets:'asset management',all:'operations'}[m];
   const list=[
-    {title:'Welcome to BFT Services',text:'This is a sample '+name+' workspace with made-up jobs and drivers. The tour takes about a minute, and you can skip it any time.'},
+    {img:{tow:'tow-dispatch-realistic.svg',freight:'freight-command-realistic.svg',health:'health-triage-realistic.svg',all:'operations-reports-realistic.svg'}[m]||null,title:'Welcome to BFT Services',text:'This is a sample '+name+' workspace with made-up jobs and drivers. The tour takes about a minute, and you can skip it any time.'},
     {sel:()=>document.getElementById('sidebar'),mobileSidebar:true,title:'Everything in one place',text:m==='all'?'Each part of your operation has its own screen: tow, freight, EMS, drivers, assets and reports.':'Only the screens you need show up. Someone who runs tow sees tow, not freight or EMS.'},
     {sel:()=>visibleIn('.sg'),title:'Today at a glance',text:'The numbers that matter right now: open jobs, who is available and how fast you are responding.'},
     {sel:()=>visibleIn('.mc, .map-wrap'),title:'See where everyone is',text:'In your workspace, the map shows your own trucks and jobs. Here it is a sample map.'},
     {sel:()=>visibleIn('.tc'),title:'Every job in one list',text:'Change a status from the dropdown or tap an ID for details. Wide tables scroll sideways on a phone.'},
     {sel:()=>visibleIn('.ha .btn.pri, .ha .btn.dan'),title:'Add work in seconds',text:'Take a new call or load and pick a driver. Try it: nothing here touches a real account.'},
     {sel:()=>{const v={tow:'role-driver',health:'role-nurse',assets:'role-tracker'}[m]||(m==='all'?'role-driver':null);if(!v)return null;return [...document.querySelectorAll('#sidebar .ni')].find(n=>niView(n)===v&&n.style.display!=='none');},mobileSidebar:true,title:'What your crew sees',text:'Drivers and medics get a simple view with just their own jobs, built for a phone.'},
-    {sel:()=>document.getElementById('ai-fab'),title:'Ask Onyx',text:'Onyx is the built-in AI assistant. Ask in plain English, like "Which jobs are unassigned?" It answers from the sample data on screen.'},
+    {img:'onyx-ai-realistic.svg',sel:()=>document.getElementById('ai-fab'),title:'Ask Onyx',text:'Onyx is the built-in AI assistant. Ask in plain English, like "Which jobs are unassigned?" It answers from the sample data on screen.'},
     {sel:()=>document.querySelector('#topbar a[href*="start-trial"]'),title:'Try it with your own crew',text:'Start a free 14-day trial and we\'ll set up your workspace around the module you picked. Already a customer? Log in is right next to it.'}
   ];
   return list.filter(s=>!s.sel||s.sel());
@@ -1919,6 +1921,7 @@ function tourGo(dir){
 function showTourStep(){
   const s=tourSteps[tourIdx]; if(!s){endTour();return;}
   const spot=document.getElementById('tour-spot'),card=document.getElementById('tour-card');
+  const ti=document.getElementById('tour-img'); if(s.img){ti.src=s.img;ti.style.display='block';}else{ti.style.display='none';ti.removeAttribute('src');}
   document.getElementById('tour-title').textContent=s.title;
   document.getElementById('tour-text').textContent=s.text;
   document.getElementById('tour-step').textContent=(tourIdx+1)+' / '+tourSteps.length;
