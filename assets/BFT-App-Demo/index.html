@@ -994,7 +994,7 @@ tbody tr{cursor:pointer;}
       <button class="mp-card" onclick="chooseModule('tow')"><img class="mp-img" src="tow-dispatch-realistic.svg" alt="" loading="lazy"/><b>🚛 Tow dispatch</b><span>Calls, drivers, ETAs and job status</span></button>
       <button class="mp-card" onclick="chooseModule('freight')"><img class="mp-img" src="freight-command-realistic.svg" alt="" loading="lazy"/><b>🚚 Freight</b><span>Loads, routes, weights and costs</span></button>
       <button class="mp-card" onclick="chooseModule('health')"><img class="mp-img" src="health-triage-realistic.svg" alt="" loading="lazy"/><b>🚑 EMS / triage</b><span>Ambulance dispatch and patient status</span></button>
-      <button class="mp-card" onclick="chooseModule('assets')"><b>📦 Asset management</b><span>Equipment, check-out and service due</span></button>
+      <button class="mp-card" onclick="chooseModule('assets')"><img class="mp-img" src="asset-manager-realistic.svg" alt="" loading="lazy"/><b>📦 Asset management</b><span>Equipment, check-out and service due</span></button>
       <button class="mp-card all" onclick="chooseModule('all')"><b>Show me everything</b><span>Every module in one workspace</span></button>
     </div>
     <div class="mp-foot">Everything here is sample data. Nothing you click changes a real account.</div>
@@ -1889,7 +1889,7 @@ function buildTour(){
   const m=currentModule;
   const name={tow:'tow dispatch',freight:'freight',health:'EMS dispatch',assets:'asset management',all:'operations'}[m];
   const list=[
-    {img:{tow:'tow-dispatch-realistic.svg',freight:'freight-command-realistic.svg',health:'health-triage-realistic.svg',all:'operations-reports-realistic.svg'}[m]||null,title:'Welcome to BFT Services',text:'This is a sample '+name+' workspace with made-up jobs and drivers. The tour takes about a minute, and you can skip it any time.'},
+    {img:{tow:'tow-dispatch-realistic.svg',freight:'freight-command-realistic.svg',health:'health-triage-realistic.svg',assets:'asset-manager-realistic.svg',all:'operations-reports-realistic.svg'}[m]||null,title:'Welcome to BFT Services',text:'This is a sample '+name+' workspace with made-up jobs and drivers. The tour takes about a minute, and you can skip it any time.'},
     {sel:()=>document.getElementById('sidebar'),mobileSidebar:true,title:'Everything in one place',text:m==='all'?'Each part of your operation has its own screen: tow, freight, EMS, drivers, assets and reports.':'Only the screens you need show up. Someone who runs tow sees tow, not freight or EMS.'},
     {sel:()=>visibleIn('.sg'),title:'Today at a glance',text:'The numbers that matter right now: open jobs, who is available and how fast you are responding.'},
     {sel:()=>visibleIn('.mc, .map-wrap'),title:'See where everyone is',text:'In your workspace, the map shows your own trucks and jobs. Here it is a sample map.'},
