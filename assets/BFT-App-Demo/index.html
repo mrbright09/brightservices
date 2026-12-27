@@ -938,6 +938,15 @@ tbody tr{cursor:pointer;}
 .df-links a{font-size:13px;color:var(--accent);text-decoration:none;font-weight:500;}
 .df-links a:hover{text-decoration:underline;}
 .df-note{font-size:11px;color:var(--text3);}
+
+/* Top bar never wraps: hide the least important items as the screen narrows */
+#topbar{overflow:hidden;}
+#topbar .tbtn,#topbar .tlive,#tclock,.tuser,.tlogo{white-space:nowrap;flex-shrink:0;}
+@media(max-width:1180px){#tclock{display:none;}}
+@media(max-width:1000px){.tuser .hm{display:none;}.tsub{display:none;}}
+@media(max-width:760px){#tbtn{display:none;}.tuser{display:none;}}
+@media(max-width:480px){#tour-btn{display:none;}}
+@media(max-width:400px){.tlive{display:none;}}
 </style>
 <script src="/site-config.js"></script>
 </head>
@@ -1005,7 +1014,7 @@ tbody tr{cursor:pointer;}
 <div id="tour" aria-live="polite">
   <div id="tour-spot"></div>
   <div id="tour-card" role="dialog" aria-labelledby="tour-title">
-    <img id="tour-img" alt="" style="display:none;width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px;background:#050a16"/>
+    <img id="tour-img" alt="" style="display:none;width:100%;max-height:min(150px,22vh);object-fit:cover;border-radius:10px;margin-bottom:10px;background:#050a16"/>
     <h4 id="tour-title"></h4>
     <p id="tour-text"></p>
     <div class="tour-foot">
@@ -1896,7 +1905,7 @@ function buildTour(){
     {sel:()=>visibleIn('.tc'),title:'Every job in one list',text:'Change a status from the dropdown or tap an ID for details. Wide tables scroll sideways on a phone.'},
     {sel:()=>visibleIn('.ha .btn.pri, .ha .btn.dan'),title:'Add work in seconds',text:'Take a new call or load and pick a driver. Try it: nothing here touches a real account.'},
     {sel:()=>{const v={tow:'role-driver',health:'role-nurse',assets:'role-tracker'}[m]||(m==='all'?'role-driver':null);if(!v)return null;return [...document.querySelectorAll('#sidebar .ni')].find(n=>niView(n)===v&&n.style.display!=='none');},mobileSidebar:true,title:'What your crew sees',text:'Drivers and medics get a simple view with just their own jobs, built for a phone.'},
-    {img:'onyx-ai-realistic.svg',sel:()=>document.getElementById('ai-fab'),title:'Ask Onyx',text:'Onyx is the built-in AI assistant. Ask in plain English, like "Which jobs are unassigned?" It answers from the sample data on screen.'},
+    {sel:()=>document.getElementById('ai-fab'),title:'Ask Onyx',text:'Onyx is the built-in AI assistant. Ask in plain English, like "Which jobs are unassigned?" It answers from the sample data on screen.'},
     {sel:()=>document.querySelector('#topbar a[href*="start-trial"]'),title:'Try it with your own crew',text:'Start a free 14-day trial and we\'ll set up your workspace around the module you picked. Already a customer? Log in is right next to it.'}
   ];
   return list.filter(s=>!s.sel||s.sel());
@@ -1938,17 +1947,22 @@ function showTourStep(){
     const h=Math.min(r.height+pad*2,vh-top-4),w=Math.min(r.width+pad*2,vw-left-4);
     spot.style.display='block';spot.style.top=top+'px';spot.style.left=left+'px';spot.style.width=w+'px';spot.style.height=h+'px';
     card.style.transform='none';
-    const cw=card.offsetWidth||320,ch=card.offsetHeight||170;
-    let cy=top+h+12, cx=Math.min(Math.max(8,left),vw-cw-8);
-    if(cy+ch>vh-8){
-      cy=top-ch-12;
-      if(cy<8){
-        // Tall target (like the sidebar): put the card beside it if there is room, else at the bottom
-        if(left+w+12+cw<=vw-8){cx=left+w+12;cy=Math.min(Math.max(8,top+20),vh-ch-8);}
-        else cy=Math.max(8,vh-ch-12);
-      }
+    const cw=card.offsetWidth||320,ch=card.offsetHeight||170,gap=12,m=8;
+    // Try below, above, left, right of the highlighted area; use the first spot that fits without covering it
+    const spots=[
+      {x:Math.min(Math.max(m,left),vw-cw-m), y:top+h+gap},
+      {x:Math.min(Math.max(m,left),vw-cw-m), y:top-ch-gap},
+      {x:left-cw-gap, y:Math.min(Math.max(m,top),vh-ch-m)},
+      {x:left+w+gap, y:Math.min(Math.max(m,top),vh-ch-m)}
+    ];
+    const fits=s2=>s2.x>=m&&s2.y>=m&&s2.x+cw<=vw-m&&s2.y+ch<=vh-m;
+    let best=spots.find(fits);
+    if(!best){
+      // Nothing fits cleanly (small screen): use the side with the most room and keep the target visible
+      const below=vh-(top+h), above=top;
+      best={x:Math.max(m,(vw-cw)/2), y: below>=above ? Math.min(vh-ch-m,top+h+gap) : Math.max(m,top-ch-gap)};
     }
-    card.style.top=cy+'px';card.style.left=cx+'px';
+    card.style.top=best.y+'px';card.style.left=best.x+'px';
   };
   setTimeout(place, mobile&&s.mobileSidebar?320:60);
 }
