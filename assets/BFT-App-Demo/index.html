@@ -170,7 +170,7 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);colo
 }
 
 /* ═══════════ APP ═══════════ */
-#app{display:flex;flex-direction:column;height:100vh;opacity:0;transition:opacity .6s ease;}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;opacity:0;transition:opacity .6s ease;}
 #app.vis{opacity:1;}
 
 /* ═══════════ TOPBAR ═══════════ */
@@ -247,6 +247,8 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);colo
 }
 .map-placeholder p{font-size:13px;color:var(--text2);text-align:center;max-width:340px;line-height:1.6;}
 .map-key-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;}
+.map-sample{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.map-sample-note{position:absolute;left:10px;bottom:10px;right:10px;width:max-content;max-width:calc(100% - 20px);padding:5px 10px;border-radius:6px;background:rgba(5,6,14,.85);border:1px solid var(--border);font-size:11px;color:var(--text2);}
 .map-key-input{
   padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;
   font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--text);outline:none;width:260px;
@@ -255,7 +257,7 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);colo
 .google-map{width:100%;height:100%;border:none;}
 
 /* Table */
-.tc{background:var(--card);border:1px solid var(--border2);border-radius:12px;overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow);}
+.tc{background:var(--card);border:1px solid var(--border2);border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:18px;box-shadow:var(--shadow);}
 .tb{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border2);flex-wrap:wrap;}
 .tt{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;color:var(--text);flex:1;min-width:80px;}
 .si{padding:6px 10px;background:var(--surf);border:1px solid var(--border2);border-radius:7px;font-size:12px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;width:150px;}
@@ -512,7 +514,7 @@ tbody tr{cursor:pointer;}
   .hm{display:none!important;}
 
   /* Tables: horizontal scroll container */
-  .tc{overflow:hidden;}
+  .tc{overflow-x:auto;}
   .tc table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
   td,th{padding:9px 10px;white-space:nowrap;}
 
@@ -903,6 +905,39 @@ tbody tr{cursor:pointer;}
 .km-divider{display:flex;align-items:center;gap:10px;color:var(--text3);font-size:11px;}
 .km-divider::before,.km-divider::after{content:'';flex:1;height:1px;background:var(--border);}
 .km-note{font-size:10px;color:var(--text3);text-align:center;letter-spacing:.5px;font-family:'JetBrains Mono',monospace;}
+
+/* ═══ MODULE PICKER + GUIDED TOUR ═══ */
+#mod-picker{display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:16px;}
+#mod-picker.on{display:flex;}
+.mp-box{background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:560px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.5);max-height:92vh;overflow-y:auto;}
+.mp-title{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;color:var(--text);}
+.mp-sub{font-size:14px;color:var(--text2);margin:4px 0 16px;}
+.mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mp-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--surf);color:var(--text);cursor:pointer;font:inherit;}
+.mp-card:hover,.mp-card:focus-visible{border-color:var(--accent);outline:none;}
+.mp-card b{font-size:15px;} .mp-card span{font-size:12px;color:var(--text2);line-height:1.4;}
+.mp-card.all{grid-column:1/-1;}
+.mp-img{width:100%;height:92px;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#050a16;}
+.mp-foot{margin-top:14px;font-size:12px;color:var(--text3);text-align:center;}
+#tour{display:none;position:fixed;inset:0;z-index:950;}
+#tour.on{display:block;}
+#tour-spot{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.68);border:2px solid var(--accent);transition:all .25s ease;pointer-events:none;}
+#tour-card{position:fixed;max-width:340px;width:calc(100% - 24px);background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 16px 50px rgba(0,0,0,.55);transition:top .25s ease,left .25s ease;}
+#tour-card h4{font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700;color:var(--text);margin-bottom:6px;}
+#tour-card p{font-size:14px;color:var(--text2);line-height:1.55;}
+.tour-foot{display:flex;align-items:center;gap:8px;margin-top:14px;}
+.tour-step{font-size:12px;color:var(--text3);margin-right:auto;font-family:'JetBrains Mono',monospace;}
+.tour-btn{padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surf);color:var(--text);font:inherit;font-size:13px;cursor:pointer;}
+.tour-btn.pri{background:var(--accent);border-color:var(--accent);color:#04121f;font-weight:600;}
+.tour-skip{background:none;border:none;color:var(--text2);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;}
+@media(max-width:480px){.mp-grid{grid-template-columns:1fr}.mp-card.all{grid-column:auto}#mod-chip{padding:0 8px!important;font-size:12px!important}#tour-btn{padding:0 8px!important}}
+
+/* Footer at the end of every screen: room under the last table and the Onyx button */
+.demo-foot{margin:28px 0 0;padding:18px 0 calc(88px + env(safe-area-inset-bottom));border-top:1px solid var(--border2);text-align:center;}
+.df-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:8px;}
+.df-links a{font-size:13px;color:var(--accent);text-decoration:none;font-weight:500;}
+.df-links a:hover{text-decoration:underline;}
+.df-note{font-size:11px;color:var(--text3);}
 </style>
 <script src="/site-config.js"></script>
 </head>
@@ -949,6 +984,39 @@ tbody tr{cursor:pointer;}
   </div>
 </div>
 
+
+<!-- MODULE PICKER -->
+<div id="mod-picker" role="dialog" aria-modal="true" aria-labelledby="mp-title">
+  <div class="mp-box">
+    <div class="mp-title" id="mp-title">What do you want to see?</div>
+    <div class="mp-sub">Pick the work you run and the demo shows just that. You can switch any time from the top bar.</div>
+    <div class="mp-grid">
+      <button class="mp-card" onclick="chooseModule('tow')"><img class="mp-img" src="photos/tow-photo-sm.webp" alt="" loading="lazy"/><b>🚛 Tow dispatch</b><span>Calls, drivers, ETAs and job status</span></button>
+      <button class="mp-card" onclick="chooseModule('freight')"><img class="mp-img" src="photos/freight-photo-sm.webp" alt="" loading="lazy"/><b>🚚 Freight</b><span>Loads, routes, weights and costs</span></button>
+      <button class="mp-card" onclick="chooseModule('health')"><img class="mp-img" src="photos/health-photo-sm.webp" alt="" loading="lazy"/><b>🚑 EMS / triage</b><span>Ambulance dispatch and patient status</span></button>
+      <button class="mp-card" onclick="chooseModule('assets')"><img class="mp-img" src="photos/assets-photo-sm.webp" alt="" loading="lazy"/><b>📦 Asset management</b><span>Equipment, check-out and service due</span></button>
+      <button class="mp-card all" onclick="chooseModule('all')"><b>Show me everything</b><span>Every module in one workspace</span></button>
+    </div>
+    <div class="mp-foot">Everything here is sample data. Nothing you click changes a real account.</div>
+  </div>
+</div>
+
+<!-- GUIDED TOUR -->
+<div id="tour" aria-live="polite">
+  <div id="tour-spot"></div>
+  <div id="tour-card" role="dialog" aria-labelledby="tour-title">
+    <img id="tour-img" alt="" style="display:none;width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px;background:#050a16"/>
+    <h4 id="tour-title"></h4>
+    <p id="tour-text"></p>
+    <div class="tour-foot">
+      <span class="tour-step" id="tour-step"></span>
+      <button class="tour-skip" onclick="endTour()">Skip</button>
+      <button class="tour-btn" id="tour-back" onclick="tourGo(-1)">Back</button>
+      <button class="tour-btn pri" id="tour-next" onclick="tourGo(1)">Next</button>
+    </div>
+  </div>
+</div>
+
 <!-- ═══════════ APP ═══════════ -->
 <div id="app">
 
@@ -957,9 +1025,9 @@ tbody tr{cursor:pointer;}
   <button id="ham" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
   <div class="tlogo"><div class="tlogo-dot"></div>BFT <span class="tsub" style="margin-left:4px;">SERVICES</span></div>
   <div class="tlive"><div class="tldot"></div>SAMPLE DATA</div>
-  <div class="tsp"></div>
+  <button class="tbtn" id="mod-chip" onclick="openModPicker()" title="Choose which part of BFT to explore" style="width:auto;padding:0 12px;font-size:13px;gap:6px"><span id="mod-chip-label">All modules</span> ▾</button><div class="tsp"></div>
   <div id="tclock"></div>
-  <button class="tbtn" onclick="toggleTheme()" id="tbtn" title="Toggle theme">🌙</button>
+  <button class="tbtn" onclick="startTour()" id="tour-btn" title="Take the tour" style="width:auto;padding:0 12px;font-size:13px">Tour</button><button class="tbtn" onclick="toggleTheme()" id="tbtn" title="Toggle theme">🌙</button>
   <a class="tbtn hm" href="https://demo.brightfuturetechllc.com/" style="width:auto;padding:0 12px;text-decoration:none;font-size:13px" title="Log in to your BFT portal">Log in</a><a class="tbtn" href="https://brightfuturetechllc.com/assets/web/assets/start-trial.html" style="width:auto;padding:0 12px;text-decoration:none;font-size:13px;font-weight:600;background:var(--accent);color:#04121f;border-color:var(--accent)">Free trial</a><div class="tuser"><div class="tav">MB</div><span class="hm">Dispatcher</span></div>
 </div>
 
@@ -1051,12 +1119,8 @@ tbody tr{cursor:pointer;}
   <!-- MAP -->
   <div class="mc" id="tow-map-container">
     <div class="map-placeholder" id="tow-map-ph">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" style="opacity:.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      <p>Connect Google Maps to see live driver positions and job locations.<br/>Add your Maps API key in <strong>Settings → Maps Integration</strong>.</p>
-      <div class="map-key-row">
-        <input class="map-key-input" id="tow-inline-key" placeholder="Or paste Google Maps API key here..."/>
-        <button class="btn pri" onclick="loadMap('tow')">Load Map</button>
-      </div>
+      <img class="map-sample" src="shot-fleet-map.webp" alt="Sample fleet map with trucks and jobs around Gwinnett County" loading="lazy"/>
+      <div class="map-sample-note">Sample map · Your workspace shows your own trucks and jobs live</div>
     </div>
     <iframe id="tow-map-iframe" class="google-map" style="display:none"></iframe>
   </div>
@@ -1082,12 +1146,8 @@ tbody tr{cursor:pointer;}
   <!-- FREIGHT MAP -->
   <div class="mc" id="freight-map-container">
     <div class="map-placeholder" id="freight-map-ph">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" style="opacity:.5"><rect x="1" y="3" width="13" height="11"/><path d="M14 7h5l3 3v5h-8V7z"/><circle cx="4.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-      <p>Connect Google Maps to track freight loads and route progress in real time.<br/>Add your Maps API key in <strong>Settings → Maps Integration</strong>.</p>
-      <div class="map-key-row">
-        <input class="map-key-input" id="freight-inline-key" placeholder="Or paste Google Maps API key here..."/>
-        <button class="btn pri" onclick="loadMap('freight')">Load Map</button>
-      </div>
+      <img class="map-sample" src="shot-fleet-map.webp" alt="Sample fleet map with trucks and jobs around Gwinnett County" loading="lazy"/>
+      <div class="map-sample-note">Sample map · Your workspace shows your own trucks and jobs live</div>
     </div>
     <iframe id="freight-map-iframe" class="google-map" style="display:none"></iframe>
   </div>
@@ -1149,9 +1209,9 @@ tbody tr{cursor:pointer;}
     <div class="sc" style="--al:var(--green)"><div class="sl">Completed</div><div class="sv" id="hs-done">0</div><div class="sd up">today</div></div>
   </div>
   <div class="map-wrap" style="height:220px;position:relative;border-radius:10px;overflow:hidden;margin-bottom:16px;border:1px solid var(--border);background:var(--surf)">
-    <div class="map-placeholder" id="health-map-ph" style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:8px;color:var(--text2)">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-      <div style="font-size:12px">Map loads automatically when Maps key is set</div>
+    <div class="map-placeholder" id="health-map-ph">
+      <img class="map-sample" src="shot-fleet-map.webp" alt="Sample fleet map with trucks and jobs around Gwinnett County" loading="lazy"/>
+      <div class="map-sample-note">Sample map · Your workspace shows your own trucks and jobs live</div>
     </div>
     <iframe id="health-map-iframe" class="google-map" style="display:none"></iframe>
   </div>
@@ -1443,6 +1503,10 @@ tbody tr{cursor:pointer;}
   </div>
 </div>
 
+<footer class="demo-foot">
+  <div class="df-links"><a href="https://brightfuturetechllc.com/assets/web/assets/start-trial.html">Start free trial</a><a href="https://demo.brightfuturetechllc.com/">Log in</a><a href="#" onclick="startTour();return false;">Take the tour</a><a href="https://brightfuturetechllc.com/assets/web/assets/bft-services-demo.html">About BFT Services</a></div>
+  <div class="df-note">Sample data only. Nothing here changes a real account. &copy; Bright Future Technologies LLC</div>
+</footer>
 </div><!-- /main -->
 </div><!-- /body -->
 </div><!-- /app -->
@@ -1746,25 +1810,153 @@ function startParticles() {
 if (logoImg.complete) startParticles();
 else logoImg.addEventListener("load", startParticles);
 
-/* Dismiss after one full 10s loop completes */
-setTimeout(() => {
-  document.getElementById('splash').classList.add('out');
-  setTimeout(() => {
-    document.getElementById('splash').style.display = 'none';
-    document.getElementById('app').classList.add('vis');
-    renderAll();
-  }, 800);
-}, 10000);
+/* Short intro, then straight into the demo */
+setTimeout(() => dismissSplash(), 2500);
 
 /* ══════════ SPLASH SKIP ══════════ */
+let _splashDone=false;
 function dismissSplash(){
+  if(_splashDone)return; _splashDone=true;
   document.getElementById('splash').classList.add('out');
   setTimeout(()=>{
     document.getElementById('splash').style.display='none';
     document.getElementById('app').classList.add('vis');
     renderAll();
+    afterSplash();
   },800);
 }
+
+
+/* ══════════ MODULE PICKER ══════════
+   Lets a visitor see only the module they run (tow, freight, EMS, assets).
+   ?module=tow|freight|health|assets|all in the URL skips the picker. */
+const DEMO_MODULES={
+  tow:{label:'Tow only',views:['tow','drivers','role-driver']},
+  freight:{label:'Freight only',views:['freight','drivers']},
+  health:{label:'EMS only',views:['health','role-nurse']},
+  assets:{label:'Assets only',views:['assets','role-tracker']},
+  all:{label:'All modules',views:null}
+};
+const MODULE_SCOPED_VIEWS=['tow','freight','health','assets','drivers','role-driver','role-nurse','role-tracker'];
+let currentModule='all';
+function niView(el){const m=(el.getAttribute('onclick')||'').match(/navTo\('([^']+)'/);return m?m[1]:null;}
+function applyModule(mod,goToFirst){
+  if(!DEMO_MODULES[mod])mod='all';
+  currentModule=mod;
+  const allowed=DEMO_MODULES[mod].views;
+  document.querySelectorAll('#sidebar .ni').forEach(el=>{
+    const v=niView(el); if(!v)return;
+    const show=!allowed||!MODULE_SCOPED_VIEWS.includes(v)||allowed.includes(v);
+    el.style.display=show?'':'none';
+  });
+  // Hide a sidebar section heading when every item under it is hidden
+  document.querySelectorAll('#sidebar .ns-group').forEach(g=>{
+    const items=[...g.querySelectorAll('.ni')];
+    const any=items.some(i=>i.style.display!=='none');
+    const head=document.querySelector('[onclick="toggleSideGroup(\''+g.id.replace('nsg-','')+'\')"]');
+    g.style.display=any?'':'none'; if(head)head.style.display=any?'':'none';
+    if(any&&!g.classList.contains('collapsed'))g.style.maxHeight=g.scrollHeight+'px';
+  });
+  document.getElementById('mod-chip-label').textContent=DEMO_MODULES[mod].label;
+  if(goToFirst){
+    const first=allowed?allowed[0]:'tow';
+    const el=[...document.querySelectorAll('#sidebar .ni')].find(n=>niView(n)===first);
+    if(el)navTo(first,el);
+  }
+  if(S.agentMod&&allowed&&!allowed.includes(S.agentMod)&&AI[allowed[0]])S.agentMod=allowed[0];
+  try{localStorage.setItem('bft_demo_module',mod);}catch(e){}
+}
+function openModPicker(){document.getElementById('mod-picker').classList.add('on');}
+function chooseModule(mod){
+  document.getElementById('mod-picker').classList.remove('on');
+  applyModule(mod,true);
+  let seen=false; try{seen=localStorage.getItem('bft_demo_tour_done')==='1';}catch(e){}
+  if(!seen)setTimeout(startTour,350);
+}
+function afterSplash(){
+  const q=new URLSearchParams(location.search).get('module');
+  let saved=null; try{saved=localStorage.getItem('bft_demo_module');}catch(e){}
+  if(q&&DEMO_MODULES[q]){applyModule(q,true);let seen=false;try{seen=localStorage.getItem('bft_demo_tour_done')==='1';}catch(e){}if(!seen)setTimeout(startTour,350);}
+  else if(saved&&DEMO_MODULES[saved]){applyModule(saved,true);}
+  else openModPicker();
+}
+
+/* ══════════ GUIDED TOUR ══════════
+   Plain, honest walkthrough. Steps follow the module the visitor picked. */
+let tourSteps=[],tourIdx=0;
+function visibleIn(sel){const v=document.querySelector('.view.on');return v?v.querySelector(sel):null;}
+function buildTour(){
+  const m=currentModule;
+  const name={tow:'tow dispatch',freight:'freight',health:'EMS dispatch',assets:'asset management',all:'operations'}[m];
+  const list=[
+    {img:{tow:'photos/tow-photo-sm.webp',freight:'photos/freight-photo-sm.webp',health:'photos/health-photo-sm.webp',assets:'photos/assets-photo-sm.webp',all:'operations-reports-realistic.svg'}[m]||null,title:'Welcome to BFT Services',text:'This is a sample '+name+' workspace with made-up jobs and drivers. The tour takes about a minute, and you can skip it any time.'},
+    {sel:()=>document.getElementById('sidebar'),mobileSidebar:true,title:'Everything in one place',text:m==='all'?'Each part of your operation has its own screen: tow, freight, EMS, drivers, assets and reports.':'Only the screens you need show up. Someone who runs tow sees tow, not freight or EMS.'},
+    {sel:()=>visibleIn('.sg'),title:'Today at a glance',text:'The numbers that matter right now: open jobs, who is available and how fast you are responding.'},
+    {sel:()=>visibleIn('.mc, .map-wrap'),title:'See where everyone is',text:'In your workspace, the map shows your own trucks and jobs. Here it is a sample map.'},
+    {sel:()=>visibleIn('.tc'),title:'Every job in one list',text:'Change a status from the dropdown or tap an ID for details. Wide tables scroll sideways on a phone.'},
+    {sel:()=>visibleIn('.ha .btn.pri, .ha .btn.dan'),title:'Add work in seconds',text:'Take a new call or load and pick a driver. Try it: nothing here touches a real account.'},
+    {sel:()=>{const v={tow:'role-driver',health:'role-nurse',assets:'role-tracker'}[m]||(m==='all'?'role-driver':null);if(!v)return null;return [...document.querySelectorAll('#sidebar .ni')].find(n=>niView(n)===v&&n.style.display!=='none');},mobileSidebar:true,title:'What your crew sees',text:'Drivers and medics get a simple view with just their own jobs, built for a phone.'},
+    {img:'onyx-ai-realistic.svg',sel:()=>document.getElementById('ai-fab'),title:'Ask Onyx',text:'Onyx is the built-in AI assistant. Ask in plain English, like "Which jobs are unassigned?" It answers from the sample data on screen.'},
+    {sel:()=>document.querySelector('#topbar a[href*="start-trial"]'),title:'Try it with your own crew',text:'Start a free 14-day trial and we\'ll set up your workspace around the module you picked. Already a customer? Log in is right next to it.'}
+  ];
+  return list.filter(s=>!s.sel||s.sel());
+}
+function startTour(){
+  closeSidebar&&closeSidebar();
+  tourSteps=buildTour(); tourIdx=0;
+  document.getElementById('tour').classList.add('on');
+  showTourStep();
+}
+function endTour(){
+  document.getElementById('tour').classList.remove('on');
+  if(window.innerWidth<=900&&closeSidebar)closeSidebar();
+  try{localStorage.setItem('bft_demo_tour_done','1');}catch(e){}
+}
+function tourGo(dir){
+  tourIdx+=dir;
+  if(tourIdx>=tourSteps.length){endTour();return;}
+  if(tourIdx<0)tourIdx=0;
+  showTourStep();
+}
+function showTourStep(){
+  const s=tourSteps[tourIdx]; if(!s){endTour();return;}
+  const spot=document.getElementById('tour-spot'),card=document.getElementById('tour-card');
+  const ti=document.getElementById('tour-img'); if(s.img){ti.src=s.img;ti.style.display='block';}else{ti.style.display='none';ti.removeAttribute('src');}
+  document.getElementById('tour-title').textContent=s.title;
+  document.getElementById('tour-text').textContent=s.text;
+  document.getElementById('tour-step').textContent=(tourIdx+1)+' / '+tourSteps.length;
+  document.getElementById('tour-back').style.visibility=tourIdx===0?'hidden':'visible';
+  document.getElementById('tour-next').textContent=tourIdx===tourSteps.length-1?'Done':'Next';
+  const mobile=window.innerWidth<=900;
+  if(mobile){ if(s.mobileSidebar){const sb=document.getElementById('sidebar');if(!sb.classList.contains('open'))toggleSidebar();} else closeSidebar(); }
+  const place=()=>{
+    const el=s.sel?s.sel():null;
+    if(!el){spot.style.display='none';card.style.left='50%';card.style.top='50%';card.style.transform='translate(-50%,-50%)';return;}
+    if(el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'instant'});
+    const r=el.getBoundingClientRect(),pad=6,vw=window.innerWidth,vh=window.innerHeight;
+    const top=Math.max(4,r.top-pad),left=Math.max(4,r.left-pad);
+    const h=Math.min(r.height+pad*2,vh-top-4),w=Math.min(r.width+pad*2,vw-left-4);
+    spot.style.display='block';spot.style.top=top+'px';spot.style.left=left+'px';spot.style.width=w+'px';spot.style.height=h+'px';
+    card.style.transform='none';
+    const cw=card.offsetWidth||320,ch=card.offsetHeight||170;
+    let cy=top+h+12, cx=Math.min(Math.max(8,left),vw-cw-8);
+    if(cy+ch>vh-8){
+      cy=top-ch-12;
+      if(cy<8){
+        // Tall target (like the sidebar): put the card beside it if there is room, else at the bottom
+        if(left+w+12+cw<=vw-8){cx=left+w+12;cy=Math.min(Math.max(8,top+20),vh-ch-8);}
+        else cy=Math.max(8,vh-ch-12);
+      }
+    }
+    card.style.top=cy+'px';card.style.left=cx+'px';
+  };
+  setTimeout(place, mobile&&s.mobileSidebar?320:60);
+}
+window.addEventListener('resize',()=>{if(document.getElementById('tour').classList.contains('on'))showTourStep();});
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('tour').classList.contains('on'))return;
+  if(e.key==='Escape')endTour(); else if(e.key==='ArrowRight')tourGo(1); else if(e.key==='ArrowLeft')tourGo(-1);
+});
 
 /* ══════════ COLLAPSIBLE SIDEBAR ══════════ */
 function toggleSideGroup(id){
@@ -2140,7 +2332,7 @@ function renderFreightJSMap(){
 function loadMap(module){
   const keyInput=document.getElementById(module+'-inline-key');
   const key=S.mapsKey||(keyInput?keyInput.value.trim():'');
-  if(!key){showToast('error','No Maps API key — add one in Settings');return;}
+  if(!key){return;}
   S.mapsKey=key;
   if(keyInput)keyInput.value=key;
 

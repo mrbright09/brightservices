@@ -60,7 +60,7 @@ legend{font-size:14px;font-weight:500;margin-bottom:6px}
 
 <main>
   <h1>Start your free 14-day trial</h1>
-  <p class="sub">AI dispatch for tow and freight crews. Tell us a little about your operation and we'll set up your own workspace.</p>
+  <p class="sub">AI dispatch for tow, freight, EMS and asset teams. Pick the module you need and we'll set up your workspace around it.</p>
   <ul class="perks">
     <li>No credit card and nothing to install. It runs in your phone or computer browser.</li>
     <li>We set up your workspace and send you an admin key so you can add your drivers and trucks.</li>
@@ -75,11 +75,13 @@ legend{font-size:14px;font-weight:500;margin-bottom:6px}
       <label>Mobile phone <span class="req" aria-hidden="true">*</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30"></label>
 
       <fieldset class="wide">
-        <legend>What do you run? <span class="req" aria-hidden="true">*</span></legend>
+        <legend>Which module do you need? <span class="req" aria-hidden="true">*</span></legend>
         <div class="choices">
           <label><input type="radio" name="interest" value="Tow Dispatch" required> Tow</label>
           <label><input type="radio" name="interest" value="Freight Command"> Freight</label>
-          <label><input type="radio" name="interest" value="Tow + Freight"> Both</label>
+          <label><input type="radio" name="interest" value="EMS / Health Triage"> EMS / triage</label>
+          <label><input type="radio" name="interest" value="Asset Management"> Asset management</label>
+          <label><input type="radio" name="interest" value="More than one"> More than one</label>
         </div>
       </fieldset>
 
@@ -166,7 +168,7 @@ legend{font-size:14px;font-weight:500;margin-bottom:6px}
     new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
     if (!d.name || !d.company || !d.phone || !d.interest || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) {
       msg.className = 'msg err';
-      msg.textContent = 'Please fill in your name, company, email, phone and what you run.';
+      msg.textContent = 'Please fill in your name, company, email, phone and which module you need.';
       return;
     }
     // Same fields the services page already sends to the BFT API, plus the extra answers folded into "message".
