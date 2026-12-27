@@ -170,7 +170,7 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);colo
 }
 
 /* ═══════════ APP ═══════════ */
-#app{display:flex;flex-direction:column;height:100vh;opacity:0;transition:opacity .6s ease;}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;opacity:0;transition:opacity .6s ease;}
 #app.vis{opacity:1;}
 
 /* ═══════════ TOPBAR ═══════════ */
@@ -211,7 +211,7 @@ html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);colo
 .nbadge{margin-left:auto;min-width:18px;height:18px;border-radius:9px;padding:0 5px;background:var(--rx);border:1px solid rgba(200,50,70,.25);font-size:10px;color:var(--red);font-weight:600;display:flex;align-items:center;justify-content:center;}
 
 /* ═══════════ MAIN ═══════════ */
-#main{flex:1;overflow-y:auto;padding:20px 20px 96px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+#main{flex:1;overflow-y:auto;padding:20px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
 #main::-webkit-scrollbar{width:3px;}
 #main::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
 .view{display:none;animation:vIn .25s ease both;}
@@ -930,6 +930,13 @@ tbody tr{cursor:pointer;}
 .tour-btn.pri{background:var(--accent);border-color:var(--accent);color:#04121f;font-weight:600;}
 .tour-skip{background:none;border:none;color:var(--text2);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;}
 @media(max-width:480px){.mp-grid{grid-template-columns:1fr}.mp-card.all{grid-column:auto}#mod-chip{padding:0 8px!important;font-size:12px!important}#tour-btn{padding:0 8px!important}}
+
+/* Footer at the end of every screen: room under the last table and the Onyx button */
+.demo-foot{margin:28px 0 0;padding:18px 0 calc(88px + env(safe-area-inset-bottom));border-top:1px solid var(--border2);text-align:center;}
+.df-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:8px;}
+.df-links a{font-size:13px;color:var(--accent);text-decoration:none;font-weight:500;}
+.df-links a:hover{text-decoration:underline;}
+.df-note{font-size:11px;color:var(--text3);}
 </style>
 <script src="/site-config.js"></script>
 </head>
@@ -1494,6 +1501,10 @@ tbody tr{cursor:pointer;}
   </div>
 </div>
 
+<footer class="demo-foot">
+  <div class="df-links"><a href="https://brightfuturetechllc.com/assets/web/assets/start-trial.html">Start free trial</a><a href="https://demo.brightfuturetechllc.com/">Log in</a><a href="#" onclick="startTour();return false;">Take the tour</a><a href="https://brightfuturetechllc.com/assets/web/assets/bft-services-demo.html">About BFT Services</a></div>
+  <div class="df-note">Sample data only. Nothing here changes a real account. &copy; Bright Future Technologies LLC</div>
+</footer>
 </div><!-- /main -->
 </div><!-- /body -->
 </div><!-- /app -->
